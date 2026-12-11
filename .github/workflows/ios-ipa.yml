@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: ios-ipa-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -42,10 +42,11 @@ jobs:
           rustup target add aarch64-apple-ios-sim
           rustup target add aarch64-apple-ios
 
-      - name: Install xtool (toolchain sanity check)
+      - name: Install xtool (bounded sanity check; not used for the Rust build)
         continue-on-error: true
+        timeout-minutes: 3
         run: |
-          curl -fL --retry 3 -o /tmp/xtool.zip \
+          curl -fL --max-time 120 -o /tmp/xtool.zip \
             "https://github.com/xtool-org/xtool/releases/latest/download/xtool.app.zip"
           rm -rf /tmp/xtool && mkdir -p /tmp/xtool
           unzip -q /tmp/xtool.zip -d /tmp/xtool
