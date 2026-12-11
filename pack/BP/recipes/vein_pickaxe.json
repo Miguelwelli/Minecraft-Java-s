@@ -1,0 +1,15 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "sp:vein_pickaxe" },
+    "tags": ["crafting_table"],
+    "pattern": ["DED", " S ", " S "],
+    "key": {
+      "D": { "item": "minecraft:diamond" },
+      "E": { "item": "minecraft:emerald" },
+      "S": { "item": "minecraft:stick" }
+    },
+    "unlock": [{ "item": "minecraft:diamond" }],
+    "result": { "item": "sp:vein_pickaxe" }
+  }
+}

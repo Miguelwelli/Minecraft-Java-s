@@ -1,1 +1,153 @@
-# Minecraft-Java-s
+# SP Survival Plus — Modpack para Minecraft Bedrock
+
+> **Otimização · Construção · Mineração** — um add-on completo para Minecraft Bedrock Edition **1.21.40+** que deixa o jogo mais leve, a mineração mais inteligente e a construção muito mais rápida.
+
+Feito 100% em packs de comportamento + recursos (sem mods externos, sem clientes modificados). Funciona em **Android, iOS, Windows e consoles** — basta importar o `.mcaddon`.
+
+---
+
+## 📦 Download e instalação
+
+### Opção 1 — `.mcaddon` (recomendado)
+1. Baixe **`SP-Survival-Plus.mcaddon`** (na pasta `dist/` ou na página de releases).
+2. Toque duas vezes / abra o arquivo → o Minecraft importa os dois packs automaticamente.
+3. Crie ou edite um mundo → **Pacotes de Comportamento** → ative *SP Survival Plus (BP)*. O pack de recursos é ativado junto.
+4. Certifique-se de que **Experimentos** *Beta APIs* estão **ativados** (necessário para scripts).
+5. Entre no mundo. O menu inicial abre sozinho na primeira entrada.
+
+### Opção 2 — pastas soltas (dev / servidor)
+Copie `pack/BP` para `development_behavior_packs/SP_Survival_Plus_BP` e `pack/RP` para `development_resource_packs/SP_Survival_Plus_RP`, depois ative o BP no mundo.
+
+> ⚠️ Servidores dedicados (Bedrock Dedicated Server) também precisam de `@minecraft/server` 1.12.0 e `@minecraft/server-ui` 1.2.0 — os packs já declaram essas dependências no manifest, então só é necessário habilitar "Beta APIs" nas propriedades do servidor.
+
+---
+
+## ✨ O que vem no pack
+
+### ⚡ Otimização
+| Recurso | O que faz |
+|---|---|
+| **Painel de Otimização** (`/scriptevent sp:opt`) | Liga/desliga chuva, trovões, Phantoms, morcegos e névoa de distância direto no jogo. |
+| **Regras de mundo** | `doWeatherCycle` e `doInsomnia` controlados por flag persistente (salva no mundo, aplica no boot). |
+| **Tocha do Minerador** | Substitui dezenas de tochas por uma luz portátil + visão noturna no subsolo. |
+| **Animações reduzidas** | O RP sobrescreve `flipbook_textures.json` com menos frames de fogo/água/lava → menos trabalho de GPU (útil em celulares fracos). |
+| **Scripts enxutos** | Toda a lógica de veios/árvores roda em intervalos curtos e só quando o jogador quebra um bloco — zero *ticking* constante. |
+
+### 🧱 Construção
+| Item / bloco | Função |
+|---|---|
+| **Varinha do Construtor** | Constrói **Parede 3×3**, **Pilar 4** ou **Piso 3×3** a partir do bloco atingido. Agachado + usar no ar troca o modo. Consome blocos do inventário (modo survival) — no criativo é grátis. |
+| **3 blocos decorativos** | **Tijolos de Esmeralda**, **Tijolos de Cristal** (transparentes) e **Tijolos Musgosos**, todos craftáveis e com receita própria. |
+| **Bloco de Veio** | Bloco luminoso (luz 9) que combina com as Essências — ótimo para detalhes e iluminação de base. |
+
+### ⛏️ Mineração
+| Item | Função |
+|---|---|
+| **Picareta de Veios** | Ao quebrar um minério, mina o **veio inteiro** conectado. Fica mais forte conforme se desgasta: Nível 1 (12 blocos, minérios comuns) → Nível 2 (24) → Nível 3 (40, inclui diamante e esmeralda). |
+| **Picareta Fundidora** | Minérios de ferro, ouro e cobre já saem **refinados** (lingote). |
+| **Machado Lenhador** | Derruba a **árvore inteira** com um golpe. Agachado = corta só o tronco. |
+| **Bússola do Explorador** | Encontra até 2 estruturas próximas (vilarejo, portal em ruínas, naufrágio, tesouro enterrado, posto de pillagers, monumento, fortaleza, cidades antigas…) com direção e distância. Agachado = coordenadas. |
+| **Cristal Prismático** | Pulso de detecção que marca minérios num raio de 10 blocos e lista os 5 mais próximos. |
+| **Essência de Veio** | Drop raro de veios grandes. Usada para craftar o Cristal e o Bloco de Veio — ou trocada com ferreiros. |
+
+---
+
+## 🎮 Comandos e atalhos
+
+| Comando | Ação |
+|---|---|
+| `/scriptevent sp:menu` | Abre o menu principal |
+| `/scriptevent sp:kit` | Entrega o kit inicial |
+| `/scriptevent sp:opt` | Abre o painel de otimização |
+| `/function sp_kit` | Versão por função (para comand blocks) |
+
+**Atalhos no jogo:**
+- Segurar o **Livro-Guia** e usar → abre o menu.
+- Agachar + usar a **Varinha** → troca o modo de construção.
+- Agachar + usar a **Bússola** → mostra coordenadas em vez de direção.
+- Minerar um veio de 6+ blocos → chance de **Essência de Veio** (até 35%).
+- Entrar no mundo após 20h → **presente diário** (2 Essências + 2 Tochas).
+
+---
+
+## 🧪 Receitas
+
+<details>
+<summary><b>Ver todas as receitas</b></summary>
+
+### Itens
+- **Picareta de Veios** — 2 diamantes + 1 esmeralda em D-E-D, com 2 gravetos embaixo.
+- **Picareta Fundidora** — 3 bastões de blaze no topo + 2 gravetos.
+- **Machado Lenhador** — padrão de machado com 3 esmeraldas + 2 gravetos.
+- **Varinha do Construtor** — Esmeralda + Pó de Glowstone / Esmeralda + Graveto / Graveto.
+- **Bússola do Explorador** — anel de ouro ao redor de uma bússola.
+- **Tocha do Minerador** — carvão sobre uma tocha → 2 unidades.
+- **Livro-Guia** — livro + esmeralda (sem forma).
+- **Cristal Prismático** — 4 Essências de Veio em cruz + 1 diamante no centro.
+
+### Blocos
+- **Bloco de Veio** — anel 3×3 de Essências + Bloco de Diamante no centro.
+- **Tijolos de Esmeralda** — 4 esmeraldas em 2×2 → 4 blocos.
+- **Tijolos de Cristal** — 4 Cristais Prismáticos em 2×2 → 4 blocos.
+- **Tijolos Musgosos** — Bloco de Musgo + Tijolos de Pedra em xadrez → 4 blocos.
+
+</details>
+
+---
+
+## 🗂️ Estrutura do repositório
+
+```
+pack/
+├── BP/                        # Behavior Pack (lógica, itens, blocos, loot)
+│   ├── manifest.json
+│   ├── items/                 # 9 itens customizados
+│   ├── blocks/                # 4 blocos customizados
+│   ├── recipes/               # 13 receitas
+│   ├── loot_tables/           # sp_drops / sp_logs / sp_smelter
+│   ├── functions/sp_kit.mcfunction
+│   ├── trading/               # tabelas de comércio (ferreiro/armeiro)
+│   └── scripts/               # 12 módulos JS (main, ui, vein_miner, …)
+└── RP/                        # Resource Pack (texturas, sons, textos)
+    ├── manifest.json
+    ├── textures/              # ícones de itens + texturas de blocos
+    ├── textures/item_texture.json
+    ├── textures/terrain_texture.json
+    ├── textures/flipbook_textures.json
+    ├── blocks.json
+    ├── particles/
+    └── texts/                 # pt_BR.lang / en_US.lang
+tools/
+├── gen_assets.py              # gerador de pixel art (sem dependências externas de arte)
+├── validate.py                # validador estrutural do pack
+└── build.sh                   # empacota o .mcaddon
+dist/
+└── SP-Survival-Plus.mcaddon   # artefato pronto para importar
+```
+
+---
+
+## 🛠️ Desenvolvimento
+
+```bash
+# 1. Gerar/atualizar texturas (pixel art procedural)
+/tmp/venv/bin/python tools/gen_assets.py
+
+# 2. Validar manifests, itens, receitas, loot e scripts
+python3 tools/validate.py
+
+# 3. Gerar o .mcaddon
+bash tools/build.sh
+```
+
+**Tipos e scripts:** o pack usa ES Modules com `@minecraft/server` **1.12.0** e `@minecraft/server-ui` **1.2.0**. `min_engine_version` está em **1.21.30** por causa de recursos de item (`minecraft:rarity`) e blocos `1.21.40`.
+
+---
+
+## 📜 Créditos e licença
+
+- Texturas, scripts e receitas: **SP Modpack Team** (MIT).
+- Minecraft é marca da Mojang/Microsoft. Este pack não é afiliado nem endossado pela Mojang.
+- Ícones gerados proceduralmente por `tools/gen_assets.py` — sem assets de terceiros.
+
+**Dúvidas ou bugs?** Abra uma *issue* no repositório.

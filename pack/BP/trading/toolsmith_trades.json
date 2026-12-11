@@ -1,0 +1,75 @@
+{
+  "tiers": [
+    {
+      "trades": [
+        {
+          "wants": [
+            { "item": "minecraft:emerald", "quantity": { "min": 8, "max": 12 } }
+          ],
+          "gives": [
+            { "item": "sp:vein_pickaxe", "quantity": 1 }
+          ],
+          "max_uses": 2,
+          "reward_exp": true
+        },
+        {
+          "wants": [
+            { "item": "minecraft:emerald", "quantity": { "min": 3, "max": 5 } },
+            { "item": "minecraft:coal", "quantity": { "min": 8, "max": 12 } }
+          ],
+          "gives": [
+            { "item": "sp:miner_torch", "quantity": { "min": 2, "max": 4 } }
+          ]
+        }
+      ]
+    },
+    {
+      "trades": [
+        {
+          "wants": [
+            { "item": "minecraft:emerald", "quantity": { "min": 10, "max": 14 } },
+            { "item": "minecraft:iron_ingot", "quantity": { "min": 2, "max": 3 } }
+          ],
+          "gives": [
+            { "item": "sp:lumber_axe", "quantity": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "trades": [
+        {
+          "wants": [
+            { "item": "minecraft:emerald", "quantity": { "min": 16, "max": 20 } },
+            { "item": "minecraft:diamond", "quantity": { "min": 1, "max": 2 } }
+          ],
+          "gives": [
+            { "item": "sp:smelter_pickaxe", "quantity": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "trades": [
+        {
+          "wants": [
+            { "item": "minecraft:emerald", "quantity": { "min": 20, "max": 26 } },
+            { "item": "minecraft:gold_ingot", "quantity": { "min": 4, "max": 6 } }
+          ],
+          "gives": [
+            { "item": "sp:explorer_compass", "quantity": 1 }
+          ]
+        },
+        {
+          "wants": [
+            { "item": "minecraft:emerald", "quantity": { "min": 12, "max": 16 } },
+            { "item": "sp:vein_essence", "quantity": { "min": 1, "max": 2 } }
+          ],
+          "gives": [
+            { "item": "sp:prism_crystal", "quantity": 1 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+pack.name=§lSP§r Survival Plus
+pack.description=§aOptimization §7| §bBuilding §7| §eMining §7— the complete kit to make your world lighter and more fun. For Minecraft Bedrock 1.21+.
+
+sp.ui.root.title=§l§aSP§r §lSurvival Plus
+sp.ui.root.body=§7Choose an option:\n§8• §fPack Guide §7— how to use everything\n§8• §fOptimization Panel §7— world tweaks\n§8• §fStarter Kit §7— free items
+sp.ui.root.guide=§fPack Guide
+sp.ui.root.optimize=§fOptimization Panel
+sp.ui.root.starter=§fStarter Kit
+
+sp.ui.opt.title=§l§aOptimization Panel
+sp.ui.opt.body=§7Enable/disable tweaks designed to make the game lighter and smoother.\n§8Some options affect the whole world.
+sp.ui.opt.fog=Disable long-range fog
+sp.ui.opt.rain=Disable rain and thunder
+sp.ui.opt.insomnia=Disable Phantoms (insomnia)
+sp.ui.opt.bats=Disable bats
+sp.ui.opt.weather=§fApply now
+sp.ui.opt.saved=§aSettings saved!
+sp.ui.opt.applied=§aOptimization applied to this world.
+
+sp.ui.help.title=§l§aPack Guide
+sp.ui.help.body=§7Welcome to §aSurvival Plus§7!\n\n§fItems:\n§8• §bVein Pickaxe§7: mines a whole ore vein of coal/iron/copper/diamond depending on tier.\n§8• §6Smelter Pickaxe§7: raw ores smelt as you mine.\n§8• §aLumber Axe§7: fells the whole tree.\n§8• §dBuilder Wand§7: build/remove whole walls while sneaking.\n§8• §eExplorer Compass§7: point at the horizon to find structures.\n§8• §fMiner's Torch§7: glowing veins, protects the mine.\n\n§fTips:\n§8• Sneak + use the wand to pull/remove blocks.\n§8• The Vein Pickaxe upgrades at the anvil.\n§8• Grab the starter kit from the main menu.
+sp.ui.help.close=Close
+
+sp.item.vein_pickaxe=The pickaxe that enchants veins
+sp.item.vein_pickaxe.lvl1=§bTier 1§8 · 12 blocks · coal and common ores
+sp.item.vein_pickaxe.lvl2=§bTier 2§8 · 24 blocks · + copper and redstone
+sp.item.vein_pickaxe.lvl3=§bTier 3§8 · 40 blocks · + gold and diamond
+sp.item.vein_pickaxe.max=§eMax tier reached. Use it to mine whole veins.
+sp.item.vein_pickaxe.tip=§7Sneak + use to switch mode (auto/white-list)
+sp.item.smelter.tip=§7Mine and smelt: iron ore becomes ingot right away
+sp.item.lumber.tip=§7Sneak to cut only the trunk
+sp.item.wand.tip=§7Look at a wall and use to build. Sneaking: remove.
+sp.item.compass.tip=§7Use to locate nearby structures
+sp.item.torch.tip=§7Place in mines: veins glow
+
+item.sp:vein_pickaxe=Vein Pickaxe
+item.sp:smelter_pickaxe=Smelter Pickaxe
+item.sp:lumber_axe=Lumber Axe
+item.sp:builder_wand=Builder Wand
+item.sp:explorer_compass=Explorer Compass
+item.sp:miner_torch=Miner's Torch
+item.sp:guide_book=SP Guide Book
+sp.ui.help.build=Building tips
+
+item.sp:vein_essence=Vein Essence
+item.sp:prism_crystal=Prismatic Crystal
+item.sp:vein_essence.tip=Rare item dropped by completed veins
+item.sp:prism_crystal.tip=Use to upgrade tools at a smithing table
+
+tile.sp:vein_block.name.name=Vein Block
+tile.sp:emerald_bricks.name.name=Emerald Bricks
+tile.sp:crystal_bricks.name.name=Crystal Bricks
+tile.sp:moss_bricks.name.name=Mossy Bricks

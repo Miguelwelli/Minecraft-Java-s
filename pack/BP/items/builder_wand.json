@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sp:builder_wand",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "sp_builder_wand"
+      },
+      "minecraft:display_name": {
+        "value": "item.sp:builder_wand"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:durability": {
+        "max_durability": 512
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:emerald"
+            ],
+            "repair_amount": 128
+          },
+          {
+            "items": [
+              "sp:builder_wand"
+            ],
+            "repair_amount": "context.other->query.remaining_durability + 0.2 * context.other->query.max_durability"
+          }
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "shears",
+        "value": 10
+      },
+      "minecraft:glint": true,
+      "minecraft:custom_components": [
+        "sp:builder"
+      ]
+    }
+  }
+}

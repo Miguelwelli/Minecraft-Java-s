@@ -1,0 +1,19 @@
+{
+  "format_version": [
+    1,
+    1,
+    0
+  ],
+  "sp:vein_block": {
+    "sound": "stone"
+  },
+  "sp:emerald_bricks": {
+    "sound": "stone"
+  },
+  "sp:crystal_bricks": {
+    "sound": "glass"
+  },
+  "sp:moss_bricks": {
+    "sound": "stone"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sp:crystal_bricks"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "CC",
+      "CC"
+    ],
+    "key": {
+      "C": {
+        "item": "sp:prism_crystal"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sp:prism_crystal"
+      }
+    ],
+    "result": {
+      "item": "sp:crystal_bricks",
+      "count": 4
+    }
+  }
+}
