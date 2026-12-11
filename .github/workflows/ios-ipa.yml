@@ -69,10 +69,12 @@ jobs:
           cd "$RUNNER_TEMP/horizon/Horizon-iPhone-v0.2.97/target/ios-app/simulator"
           test -d Horizon.app
           test -x Horizon.app/horizon-client
-          zip -r -q "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa" Horizon.app
+          rm -rf "$RUNNER_TEMP/ipa-payload" "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa"
+          mkdir -p "$RUNNER_TEMP/ipa-payload/Payload"
+          mv Horizon.app "$RUNNER_TEMP/ipa-payload/Payload/Horizon.app"
+          (cd "$RUNNER_TEMP/ipa-payload" && zip -r -q "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa" Payload)
           ls -lh "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa"
           unzip -l "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa" | head -15
-          file "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa"
 
       - name: Upload the IPA
         uses: actions/upload-artifact@v4
