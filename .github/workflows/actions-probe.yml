@@ -1,5 +1,8 @@
 name: actions probe
 on:
+  push:
+    branches:
+      - arena/acda5553-minecraft-java-s
   workflow_dispatch:
 jobs:
   probe:
