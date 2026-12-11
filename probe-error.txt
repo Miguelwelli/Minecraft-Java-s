@@ -1,0 +1,120 @@
+=== curl sh.rustup.rs
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host sh.rustup.rs:443 was resolved.
+* IPv6: (none)
+* IPv4: 99.84.215.28, 99.84.215.33, 99.84.215.42, 99.84.215.74
+*   Trying 99.84.215.28:443...
+* Connected to sh.rustup.rs (99.84.215.28) port 443
+* ALPN: curl offers h2,http/1.1
+* (304) (OUT), TLS handshake, Client hello (1):
+} [317 bytes data]
+*  CAfile: /etc/ssl/cert.pem
+*  CApath: none
+* (304) (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* (304) (IN), TLS handshake, Unknown (8):
+{ [19 bytes data]
+* (304) (IN), TLS handshake, Certificate (11):
+{ [3787 bytes data]
+* (304) (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* (304) (IN), TLS handshake, Finished (20):
+{ [36 bytes data]
+* (304) (OUT), TLS handshake, Finished (20):
+} [36 bytes data]
+* SSL connection using TLSv1.3 / AEAD-AES128-GCM-SHA256 / [blank] / UNDEF
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: CN=sh.rustup.rs
+*  start date: Oct  3 00:00:00 2026 GMT
+*  expire date: Apr 18 23:59:59 2027 GMT
+*  subjectAltName: host "sh.rustup.rs" matched cert's "sh.rustup.rs"
+*  issuer: C=US; O=Amazon; CN=Amazon RSA 2048 M04
+*  SSL certificate verify ok.
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://sh.rustup.rs/
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: sh.rustup.rs]
+* [HTTP/2] [1] [:path: /]
+* [HTTP/2] [1] [user-agent: curl/8.7.1]
+* [HTTP/2] [1] [accept: */*]
+> GET / HTTP/2
+> Host: sh.rustup.rs
+> User-Agent: curl/8.7.1
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/2 200 
+< content-type: application/x-sh
+< content-length: 29915
+< accept-ranges: bytes
+< server: AmazonS3
+< last-modified: Tue, 03 Nov 2026 14:16:59 GMT
+< x-amz-version-id: _6qgwXp6gtTun0loXF_pGqIIlnql1dWc
+< x-amz-server-side-encryption: AES256
+< content-disposition: attachment; filename="rustup-init.sh"
+< date: Thu, 10 Dec 2026 06:00:09 GMT
+< etag: "71ea992d4eb30d95cc3e081581d7b0b3"
+< x-cache: Hit from cloudfront
+< via: 1.1 cf0358efeeb32c222cf57420ce241ce8.cloudfront.net (CloudFront)
+< x-amz-cf-pop: LAX54-P9
+< x-amz-cf-id: kW01P5uep7j_Uw_urHK-FwQhjO-4Jp6BzoxsN0Fos7lwRJSfoC1CcQ==
+< age: 75246
+< 
+{ [8192 bytes data]
+100 29915  100 29915    0     0   337k      0 --:--:-- --:--:-- --:--:--  339k
+* Connection #0 to host sh.rustup.rs left intact
+=== installer file
+-rw-r--r--  1 runner  wheel  29915 Dec 11 02:54 /tmp/rustup-init.sh
+#!/bin/sh
+# shellcheck shell=dash
+# shellcheck disable=SC2039  # local is non-POSIX
+
+# This is just a little script that can be downloaded from the internet to
+=== installer
+info: downloading installer
+warn: It looks like you have an existing installation of Rust at:
+warn: /opt/homebrew/opt/rustup/bin
+warn: This could mean one of the following:
+warn: - You have already installed rustup: you can quit the installer right now.
+warn: - You haven't installed rustup yet, but have Rust installed from elsewhere.
+warn: In the latter case, rustup can coexist with and adopt your existing Rust.
+warn: To adopt, please reply `yes`, or set RUSTUP_INIT_SKIP_PATH_CHECK to yes,
+warn: or pass `-y` to ignore all ignorable checks, then follow the instructions at:
+warn: <https://rust-lang.github.io/rustup/installation/already-installed-rust.html>
+error: cannot install while Rust is installed
+warn: continuing (because the -y flag is set and the error is ignorable)
+warn: it looks like you have an existing rustup settings file at:
+warn: /Users/runner/.rustup/settings.toml
+info: profile set to minimal
+info: default host tuple is aarch64-apple-darwin
+warn: Updating existing toolchain, profile choice will be ignored
+info: syncing channel updates for stable-aarch64-apple-darwin
+info: default toolchain set to stable-aarch64-apple-darwin
+
+  stable-aarch64-apple-darwin unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+
+
+Rust is installed now. Great!
+
+To get started you need Cargo's bin directory ($HOME/.cargo/bin) in your PATH
+environment variable. This has not been done automatically.
+
+To configure your current shell, you need to source
+the corresponding env file under $HOME/.cargo.
+
+Consider running the right command for your shell (note the leading DOT):
+. "$HOME/.cargo/env"           # For sh/ash/dash/pdksh/bash/zsh
+source "$HOME/.cargo/env.tcsh" # For tcsh
+. "$HOME/.cargo/env.ps1"       # For pwsh
+=== versions
+rustup 1.29.3 (edbc831ce 2026-11-02)
+info: This is the version for the rustup toolchain manager, not the rustc compiler.
+info: the currently active `rustc` version is `rustc 1.100.1 (20ddd0171 2026-11-25)`
+rustc 1.100.1 (20ddd0171 2026-11-25)
+=== targets
+error: toolchain 'stable-aarch64-apple-darwin' does not support target 'x86_64-apple-ios-sim'
+note: you can see a list of supported targets with `rustc --print=target-list`
+note: if you are adding support for a new target to rustc itself, see https://rustc-dev-guide.rust-lang.org/building/new-target.html
