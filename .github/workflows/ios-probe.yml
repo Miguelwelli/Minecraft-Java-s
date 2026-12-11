@@ -12,6 +12,9 @@ jobs:
       - name: Report environment
         run: |
           {
+            echo "### macOS runner environment"
+            echo ""
+            echo '```'
             echo "uname: $(uname -a)"
             echo "--- /Applications"
             ls -d /Applications/Xcode*.app 2>/dev/null || true
@@ -28,9 +31,6 @@ jobs:
             done
             echo "--- disk"
             df -h / | tail -1
-          } > probe.txt
-          cat probe.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ios-probe
-          path: probe.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "written to summary"
