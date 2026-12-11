@@ -1,0 +1,94 @@
+name: iOS IPA
+# Builds Horizon's iPhone app on GitHub's macOS runner and publishes the IPA.
+# The app is Rust, packaged by packaging/ios/package.sh (cargo + Xcode SDK + codesign);
+# xtool (a SwiftPM-based Xcode replacement) cannot package a Rust binary, so it is
+# installed and checked here as a toolchain sanity check, not used for the build.
+on:
+  push:
+    branches:
+      - arena/acda5553-minecraft-java-s
+    paths:
+      - '.github/workflows/ios-ipa.yml'
+      - 'Horizon-iPhone-v0.2.97 (1).zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-ipa-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Use Xcode 26.3 (iOS SDK 26.2)
+        run: |
+          echo "DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer" >> "$GITHUB_ENV"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun --sdk iphonesimulator --show-sdk-version
+
+      - name: Install the iOS Rust targets
+        run: |
+          rustup target add x86_64-apple-ios-sim
+          rustup target add aarch64-apple-ios
+          rustc --version
+
+      - name: Install xtool (toolchain sanity check)
+        continue-on-error: true
+        run: |
+          curl -fL --retry 3 -o /tmp/xtool.zip \
+            "https://github.com/xtool-org/xtool/releases/latest/download/xtool.app.zip"
+          rm -rf /tmp/xtool && mkdir -p /tmp/xtool
+          unzip -q /tmp/xtool.zip -d /tmp/xtool
+          /tmp/xtool/xtool.app/Contents/MacOS/xtool --help | head -5
+
+      - name: Extract Horizon
+        run: |
+          rm -rf "$RUNNER_TEMP/horizon"
+          mkdir -p "$RUNNER_TEMP/horizon"
+          unzip -q "Horizon-iPhone-v0.2.97 (1).zip" -d "$RUNNER_TEMP/horizon"
+          test -x "$RUNNER_TEMP/horizon/Horizon-iPhone-v0.2.97/packaging/ios/package.sh"
+          ls "$RUNNER_TEMP/horizon/Horizon-iPhone-v0.2.97" | head -20
+
+      - name: Build the simulator app
+        working-directory: ${{ runner.temp }}/horizon/Horizon-iPhone-v0.2.97
+        run: ./packaging/ios/package.sh simulator
+
+      - name: Package the IPA
+        run: |
+          cd "$RUNNER_TEMP/horizon/Horizon-iPhone-v0.2.97/target/ios-app/simulator"
+          test -d Horizon.app
+          test -x Horizon.app/horizon-client
+          zip -r -q "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa" Horizon.app
+          ls -lh "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa"
+          unzip -l "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa" | head -15
+          file "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa"
+
+      - name: Upload the IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Horizon-0.2.97-simulator-ipa
+          path: ${{ runner.temp }}/Horizon-0.2.97-simulator.ipa
+          if-no-files-found: error
+
+      - name: Commit the IPA to the branch
+        run: |
+          mkdir -p ipa
+          cp "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa" ipa/
+          git config user.name "Miguelwelli"
+          git config user.email "182576136+Miguelwelli@users.noreply.github.com"
+          git add ipa/Horizon-0.2.97-simulator.ipa
+          if git diff --cached --quiet; then
+            echo "The IPA is already committed."
+          else
+            git commit -m "Add Horizon 0.2.97 iOS simulator IPA [skip ci]"
+          fi
+          git push origin HEAD:${{ github.ref_name }}
