@@ -1,0 +1,35 @@
+name: ios probe
+on:
+  push:
+    branches:
+      - arena/acda5553-minecraft-java-s
+    paths:
+      - '.github/workflows/ios-probe.yml'
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - macos-15
+          - macos-15-arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Report environment
+        run: |
+          uname -a
+          echo "--- /Applications"
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+          echo "--- toolchain versions"
+          swift --version 2>&1 | head -3
+          rustc --version 2>&1 || true
+          echo "--- xcodebuild versions"
+          for x in /Applications/Xcode*.app; do
+            [ -d "$x" ] || continue
+            echo "== $x"
+            DEVELOPER_DIR="$x/Contents/Developer" xcodebuild -version 2>&1 | head -2
+            DEVELOPER_DIR="$x/Contents/Developer" xcrun --sdk iphoneos --show-sdk-version 2>&1 || true
+            DEVELOPER_DIR="$x/Contents/Developer" xcrun --sdk iphonesimulator --show-sdk-version 2>&1 || true
+          done
+          echo "--- disk"
+          df -h / | tail -1
