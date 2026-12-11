@@ -9,7 +9,7 @@ on:
       - arena/acda5553-minecraft-java-s
     paths:
       - '.github/workflows/ios-ipa.yml'
-      - 'Horizon-iPhone-v0.2.97 (1).zip'
+      - 'Horizon-iPhone-v0.2.97 (2).zip'
   workflow_dispatch:
 
 permissions:
@@ -56,7 +56,7 @@ jobs:
         run: |
           rm -rf "$RUNNER_TEMP/horizon"
           mkdir -p "$RUNNER_TEMP/horizon"
-          unzip -q "Horizon-iPhone-v0.2.97 (1).zip" -d "$RUNNER_TEMP/horizon"
+          unzip -q "Horizon-iPhone-v0.2.97 (2).zip" -d "$RUNNER_TEMP/horizon"
           test -x "$RUNNER_TEMP/horizon/Horizon-iPhone-v0.2.97/packaging/ios/package.sh"
           ls "$RUNNER_TEMP/horizon/Horizon-iPhone-v0.2.97" | head -20
 
@@ -85,16 +85,23 @@ jobs:
 
       - name: Commit the IPA to the branch
         run: |
-          git fetch origin "${{ github.ref_name }}"
-          git reset --hard "origin/${{ github.ref_name }}"
-          mkdir -p ipa
-          cp "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa" ipa/
-          git config user.name "Miguelwelli"
-          git config user.email "182576136+Miguelwelli@users.noreply.github.com"
-          git add ipa/Horizon-0.2.97-simulator.ipa
-          if git diff --cached --quiet; then
-            echo "The IPA is already committed."
-          else
-            git commit -m "Add Horizon 0.2.97 iOS simulator IPA [skip ci]"
-          fi
-          git push origin HEAD:${{ github.ref_name }}
+          for i in 1 2 3 4 5; do
+            git fetch origin "${{ github.ref_name }}"
+            git reset --hard "origin/${{ github.ref_name }}"
+            mkdir -p ipa
+            cp "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa" ipa/
+            git config user.name "Miguelwelli"
+            git config user.email "182576136+Miguelwelli@users.noreply.github.com"
+            git add ipa/Horizon-0.2.97-simulator.ipa
+            if git diff --cached --quiet; then
+              echo "The IPA is already committed."
+            else
+              git commit -m "Add Horizon 0.2.97 iOS simulator IPA [skip ci]"
+            fi
+            if git push origin HEAD:${{ github.ref_name }}; then
+              exit 0
+            fi
+            echo "The branch moved; retrying."
+            sleep 5
+          done
+          exit 1
