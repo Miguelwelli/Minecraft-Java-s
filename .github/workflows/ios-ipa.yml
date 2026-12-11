@@ -37,9 +37,10 @@ jobs:
 
       - name: Install the iOS Rust targets
         run: |
-          rustup target add x86_64-apple-ios-sim
-          rustup target add aarch64-apple-ios
+          uname -m
           rustc --version
+          rustup target add aarch64-apple-ios-sim
+          rustup target add aarch64-apple-ios
 
       - name: Install xtool (toolchain sanity check)
         continue-on-error: true
@@ -81,6 +82,8 @@ jobs:
 
       - name: Commit the IPA to the branch
         run: |
+          git fetch origin "${{ github.ref_name }}"
+          git reset --hard "origin/${{ github.ref_name }}"
           mkdir -p ipa
           cp "$RUNNER_TEMP/Horizon-0.2.97-simulator.ipa" ipa/
           git config user.name "Miguelwelli"
