@@ -1,0 +1,111 @@
+name: iOS device IPA (unsigned)
+# Builds an unsigned IPA for the iPhone (arm64, iphoneos) so it can be signed
+# on-device by tools such as KSign. The app is not signed here: KSign imports the
+# IPA, applies its certificate/profile and installs it. The bundle ID can be
+# changed in KSign or supplied below.
+on:
+  push:
+    branches:
+      - arena/acda5553-minecraft-java-s
+    paths:
+      - '.github/workflows/ios-device-ipa.yml'
+      - 'Horizon-iPhone-v0.2.97 (1).zip'
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: 'Bundle ID do app (KSign pode trocar depois; ex.: com.seu.nome.horizon)'
+        required: false
+        default: 'local.horizon.iphone'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-device-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 360
+    env:
+      BUNDLE_ID: ${{ github.event.inputs.bundle_id || 'local.horizon.iphone' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Use Xcode 26.3 (iOS SDK 26.2)
+        run: |
+          echo "DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer" >> "$GITHUB_ENV"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install the iOS device Rust target
+        run: |
+          uname -m
+          rustc --version
+          rustup target add aarch64-apple-ios
+
+      - name: Extract Horizon
+        run: |
+          rm -rf "$RUNNER_TEMP/horizon"
+          mkdir -p "$RUNNER_TEMP/horizon"
+          unzip -q "Horizon-iPhone-v0.2.97 (1).zip" -d "$RUNNER_TEMP/horizon"
+          test -x "$RUNNER_TEMP/horizon/Horizon-iPhone-v0.2.97/packaging/ios/package.sh"
+
+      - name: Build the unsigned iPhone app
+        working-directory: ${{ runner.temp }}/horizon/Horizon-iPhone-v0.2.97
+        run: |
+          set -euo pipefail
+          export SDKROOT="$(xcrun --sdk iphoneos --show-sdk-path)"
+          export IPHONEOS_DEPLOYMENT_TARGET="17.0"
+          export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }-C link-arg=-Wl,-stack_size,0x800000"
+          cargo build --locked --profile fast --target aarch64-apple-ios \
+            --target-dir target/ios-build -p horizon-client --bin horizon-client --no-default-features
+          test -x target/ios-build/aarch64-apple-ios/fast/horizon-client
+          out="$RUNNER_TEMP/ios-device"
+          rm -rf "$out" && mkdir -p "$out/Payload/Horizon.app"
+          cp target/ios-build/aarch64-apple-ios/fast/horizon-client "$out/Payload/Horizon.app/horizon-client"
+          chmod 755 "$out/Payload/Horizon.app/horizon-client"
+          icon=packaging/icons/hicolor/256x256/apps/horizon.png
+          sips -z 120 120 "$icon" --out "$out/Payload/Horizon.app/AppIcon60x60@2x.png" >/dev/null
+          sips -z 180 180 "$icon" --out "$out/Payload/Horizon.app/AppIcon60x60@3x.png" >/dev/null
+          python3 - "$out/Payload/Horizon.app" "$BUNDLE_ID" <<'PY'
+          import plistlib, sys
+          app, bundle_id = sys.argv[1], sys.argv[2]
+          info = plistlib.loads(open('packaging/ios/Info.plist', 'rb').read())
+          info.update(
+              CFBundleIdentifier=bundle_id,
+              CFBundleSupportedPlatforms=['iPhoneOS'],
+              MinimumOSVersion='17.0',
+          )
+          open(app + '/Info.plist', 'wb').write(plistlib.dumps(info))
+          PY
+          rm -f "$RUNNER_TEMP/Horizon-0.2.97-device-unsigned.ipa"
+          (cd "$out" && zip -r -q "$RUNNER_TEMP/Horizon-0.2.97-device-unsigned.ipa" Payload)
+          ls -lh "$RUNNER_TEMP/Horizon-0.2.97-device-unsigned.ipa"
+          unzip -l "$RUNNER_TEMP/Horizon-0.2.97-device-unsigned.ipa" | head -15
+
+      - name: Upload the unsigned device IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Horizon-0.2.97-device-unsigned-ipa
+          path: ${{ runner.temp }}/Horizon-0.2.97-device-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Commit the IPA to the branch
+        run: |
+          git fetch origin "${{ github.ref_name }}"
+          git reset --hard "origin/${{ github.ref_name }}"
+          mkdir -p ipa
+          cp "$RUNNER_TEMP/Horizon-0.2.97-device-unsigned.ipa" ipa/
+          git config user.name "Miguelwelli"
+          git config user.email "182576136+Miguelwelli@users.noreply.github.com"
+          git add ipa/Horizon-0.2.97-device-unsigned.ipa
+          if git diff --cached --quiet; then
+            echo "The IPA is already committed."
+          else
+            git commit -m "Add unsigned Horizon 0.2.97 iPhone IPA for KSign [skip ci]"
+          fi
+          git push origin HEAD:${{ github.ref_name }}
