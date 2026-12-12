@@ -43,7 +43,7 @@ Copie `pack/BP` para `development_behavior_packs/SP_Survival_Plus_BP` e `pack/RP
 ### ⛏️ Mineração
 | Item | Função |
 |---|---|
-| **Picareta de Veios** | Ao quebrar um minério, mina o **veio inteiro** conectado. Fica mais forte conforme se desgasta: Nível 1 (12 blocos, minérios comuns) → Nível 2 (24) → Nível 3 (40, inclui diamante e esmeralda). |
+| **Picareta de Veios** | Ao quebrar um minério, mina o **veio inteiro** conectado. O poder acompanha a **durabilidade**: picareta cheia = Nível 3 (40 blocos, inclui diamante/esmeralda); abaixo de 75% = Nível 2 (24 blocos); abaixo de 45% = Nível 1 (12 blocos, só minérios comuns). **Conserte na bigorna** para voltar ao topo. |
 | **Picareta Fundidora** | Minérios de ferro, ouro e cobre já saem **refinados** (lingote). |
 | **Machado Lenhador** | Derruba a **árvore inteira** com um golpe. Agachado = corta só o tronco. |
 | **Bússola do Explorador** | Encontra até 2 estruturas próximas (vilarejo, portal em ruínas, naufrágio, tesouro enterrado, posto de pillagers, monumento, fortaleza, cidades antigas…) com direção e distância. Agachado = coordenadas. |

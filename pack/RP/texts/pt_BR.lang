@@ -22,9 +22,9 @@ sp.ui.help.body=§7Bem-vindo ao §aSurvival Plus§7!\n\n§fItens:\n§8• §bPic
 sp.ui.help.close=Fechar
 
 sp.item.vein_pickaxe=A picareta que enfeitiça veios
-sp.item.vein_pickaxe.lvl1=§bNível 1§8 · 12 blocos · carvão e minérios comuns
-sp.item.vein_pickaxe.lvl2=§bNível 2§8 · 24 blocos · + cobre e redstone
-sp.item.vein_pickaxe.lvl3=§bNível 3§8 · 40 blocos · + ouro e diamante
+sp.item.vein_pickaxe.lvl1=§bNível 1§8 · 12 blocos · picareta com pouca durabilidade
+sp.item.vein_pickaxe.lvl2=§bNível 2§8 · 24 blocos · até 75% de durabilidade
+sp.item.vein_pickaxe.lvl3=§bNível 3§8 · 40 blocos · acima de 75% de durabilidade
 sp.item.vein_pickaxe.max=§eNível máximo alcançado. Use para minerar veios inteiros.
 sp.item.vein_pickaxe.tip=§7Agache + use para trocar o modo (auto/branco)
 sp.item.smelter.tip=§7Mina e refina: carvão vira carvão vegetal refinado, ferro vira lingote

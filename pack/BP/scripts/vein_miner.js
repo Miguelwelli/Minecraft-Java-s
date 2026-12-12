@@ -78,11 +78,13 @@ export function isVeinOre(typeId) {
   return VEIN_GROUPS[typeId] !== undefined;
 }
 
+// Nível da picareta: quem tem MAIS durabilidade é mais forte.
+// (antes era o inverso — a picareta quase quebrada minerava mais, o que não fazia sentido)
 export function tierOfPickaxe(item) {
   const pct = getDurabilityPercent(item);
-  if (pct > 0.75) return 1;
+  if (pct > 0.75) return 3;
   if (pct > 0.45) return 2;
-  return 3;
+  return 1;
 }
 
 
@@ -187,8 +189,9 @@ export function onVeinBreakBefore(event) {
         continue;
       }
       mined++;
+      // desgaste proporcional: veios grandes gastam mais, mas nunca 1 por bloco
       try {
-        damageItemSlot(player, 1);
+        if (mined % 2 === 0) damageItemSlot(player, 1);
       } catch (e) {}
 
       if (drop) {
