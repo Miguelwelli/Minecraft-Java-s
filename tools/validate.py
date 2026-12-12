@@ -289,6 +289,25 @@ for label, json_name in (("item", "item_texture.json"), ("terreno", "terrain_tex
         if isinstance(tex, str) and not os.path.exists(os.path.join(RP, tex + ".png")):
             errors.append(f"{json_name}: {key} aponta para textura ausente ({tex}.png)")
 
+# flipbook: valida estrutura (vanilla resolve os tiles)
+flip_path = os.path.join(RP, "textures", "flipbook_textures.json")
+if os.path.exists(flip_path):
+    flip = load(flip_path)
+    if flip is not None:
+        if not isinstance(flip, list):
+            errors.append("flipbook_textures.json: deve ser uma lista")
+        else:
+            for i, entry in enumerate(flip):
+                if not isinstance(entry, dict):
+                    errors.append(f"flipbook_textures.json[{i}]: entrada inválida")
+                    continue
+                for key in ("flipbook_texture", "atlas_tile", "frames"):
+                    if key not in entry:
+                        errors.append(f"flipbook_textures.json[{i}]: falta {key}")
+                frames = entry.get("frames")
+                if isinstance(frames, list) and frames and not all(isinstance(n, int) for n in frames):
+                    errors.append(f"flipbook_textures.json[{i}]: 'frames' deve ser lista de inteiros")
+
 pdir = os.path.join(RP, "particles")
 declared_particles = set()
 if os.path.isdir(pdir):

@@ -29,11 +29,11 @@ Copie `pack/BP` para `development_behavior_packs/SP_Survival_Plus_BP` e `pack/RP
 ### ⚡ Otimização
 | Recurso | O que faz |
 |---|---|
-| **Painel de Otimização** (`/scriptevent sp:opt`) | Liga/desliga chuva, trovões, Phantoms, morcegos e névoa de distância direto no jogo. |
-| **Regras de mundo** | `doWeatherCycle` e `doInsomnia` controlados por flag persistente (salva no mundo, aplica no boot). |
+| **Painel de Otimização** (`/scriptevent sp:opt`) | Quatro chaves liga/desliga: **parar chuva e trovões**, **sem Phantoms**, **menos mobs naturais** e **sem propagação de fogo**. |
+| **Regras de mundo** | `doWeatherCycle`, `doInsomnia`, `doFireTick` e `randomTickSpeed` controlados por flag persistente (salva no mundo, reaplica no boot). Nada muda sem você ativar. |
 | **Tocha do Minerador** | Substitui dezenas de tochas por uma luz portátil + visão noturna no subsolo. |
-| **Animações reduzidas** | O RP sobrescreve `flipbook_textures.json` com menos frames de fogo/água/lava → menos trabalho de GPU (útil em celulares fracos). |
-| **Scripts enxutos** | Toda a lógica de veios/árvores roda em intervalos curtos e só quando o jogador quebra um bloco — zero *ticking* constante. |
+| **Animações reduzidas** | O RP usa flipbooks enxutos para fogo/água/lava e mantém o resto igual → menos trabalho de GPU. |
+| **Scripts enxutos** | A lógica de veios/árvores só roda quando o jogador quebra um bloco; a tocha atualiza a cada 5 s, com no máximo 24 ativas. Zero *ticking* constante. |
 
 ### 🧱 Construção
 | Item / bloco | Função |
@@ -138,6 +138,7 @@ pack/
     ├── textures/flipbook_textures.json
     ├── blocks.json
     ├── particles/
+    ├── textures/flipbook_textures.json   # animações enxutas (otimização)
     └── texts/                 # pt_BR.lang / en_US.lang
 tools/
 ├── gen_assets.py              # gerador de pixel art (sem dependências externas de arte)
