@@ -82,8 +82,13 @@ export function onTreeBreakBefore(event) {
       if (!b) continue;
       let t;
       try { t = b.typeId; } catch (e) { continue; }
+      // confirma que ainda é o mesmo tipo de tronco (evita apagar blocos colocados)
+      if (logFamily(t) !== family) continue;
       try { b.setType("minecraft:air"); } catch (e) { continue; }
-      dim.runCommand(`loot spawn ${loc.x} ${loc.y} ${loc.z} loot "sp_logs/${family}\"`);
+      // se o chunk descarregar no meio do loop, um erro aqui não pode abortar o resto
+      try {
+        dim.runCommand(`loot spawn ${loc.x} ${loc.y} ${loc.z} loot "sp_logs/${family}\"`);
+      } catch (e) {}
       removed++;
       if (removed % 2 === 0) damageItemSlot(player, 1);
       if (removed % 3 === 0) {

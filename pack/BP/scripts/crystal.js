@@ -1,7 +1,6 @@
 // SP Survival Plus - Cristal Prismático
-// Usado na forja (smithing) para melhorar a Picareta de Veios:
-// espada/picareta -> coloca o cristal e a picareta na mesa de forja.
-// Também serve como "bússola de tesouro": usar o cristal revela minérios num raio.
+// "Bússola de tesouro": usar o cristal pulsa um radar que revela e conta
+// os minérios num raio ao redor do jogador (não é consumido).
 import { world, system } from "@minecraft/server";
 import { tell, playSound, particle, NS } from "./util.js";
 

@@ -1,7 +1,7 @@
 // SP Survival Plus - Picareta Fundidora
 // Ao minerar, entrega o material refinado; usa before-event para evitar drop duplo.
 import { system } from "@minecraft/server";
-import { NS } from "./util.js";
+import { NS, damageItemSlot } from "./util.js";
 
 const SMELT_MAP = {
   "minecraft:iron_ore": "iron",
@@ -37,6 +37,8 @@ export function onSmeltBreakBefore(event) {
     try {
       dim.runCommand(`loot spawn ${loc.x} ${loc.y} ${loc.z} loot "sp_smelter/${group}\"`);
     } catch (e) {}
+    // a Fundidora também gasta durabilidade ao processar o minério
+    try { damageItemSlot(player, 1); } catch (e) {}
   }, 1);
   return true;
 }
