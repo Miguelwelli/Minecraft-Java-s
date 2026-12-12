@@ -168,7 +168,10 @@ function applyRules(s) {
   try { world.gameRules.doInsomnia = !s.insomnia; } catch (e) {}
   try { world.gameRules.doFireTick = !s.firetick; } catch (e) {}
   // "menos mobs" = reduz o tick de spawn natural sem zerar a fauna
-  try { world.gameRules.randomTickSpeed = s.mobspawn ? 1 : 3; } catch (e) {}
+  try {
+    if (s.mobspawn) world.gameRules.randomTickSpeed = 1;
+    else if (world.gameRules.randomTickSpeed === 1) world.gameRules.randomTickSpeed = 3;
+  } catch (e) {}
 }
 
 export function applyOptimization(player) {

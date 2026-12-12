@@ -49,19 +49,28 @@ export function onTorchUse(event) {
     }
   } catch (e) {}
 
-  activeTorches.set(keyOf(dim, pos), { dim, pos, ticks: 20 * 60 * 6 });
+  // limita o número de tochas ativas para não pesar em mundos grandes
+  if (activeTorches.size >= MAX_TORCHES) {
+    const oldest = activeTorches.keys().next().value;
+    if (oldest !== undefined) activeTorches.delete(oldest);
+  }
+  activeTorches.set(keyOf(dim, pos), { dim, pos, ticks: TORCH_LIFE_TICKS });
   ensureTicker();
   particle(dim, "sp_amber_dust", { x: pos.x + 0.5, y: pos.y + 0.7, z: pos.z + 0.5 });
   playSound(player, "fire.ignite", 1.1, 0.7);
   player.onScreenDisplay.setActionBar("§6🔥 Tocha do Minerador acesa! Veios ao redor agora brilham.");
 }
 
+const TORCH_LIFE_TICKS = 20 * 60 * 6; // 6 minutos
+export const MAX_TORCHES = 24;
+
 function ensureTicker() {
   if (tickHandle !== null) return;
+  // roda a cada 100 ticks (5 s) — partículas e checagem de vida, sem gastar CPU todo segundo
   tickHandle = system.runInterval(() => {
     if (activeTorches.size === 0) return;
     for (const [k, t] of activeTorches.entries()) {
-      t.ticks -= 20;
+      t.ticks -= 100;
       if (t.ticks <= 0) {
         activeTorches.delete(k);
         continue;
@@ -70,7 +79,7 @@ function ensureTicker() {
         t.dim.spawnParticle("sp:amber_dust", { x: t.pos.x + 0.5, y: t.pos.y + 0.8, z: t.pos.z + 0.5 });
       } catch (e) {}
     }
-  }, 20);
+  }, 100);
 }
 
 // Efeito passivo: perto de uma tocha ativa, o jogador ganha visão noturna curta e minérios brilham
