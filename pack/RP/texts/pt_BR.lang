@@ -1,0 +1,54 @@
+pack.name=§lSP§r Survival Plus
+pack.description=§aOtimização §7| §bConstrução §7| §eMineração §7— o kit completo para o seu mundo ficar mais leve e mais divertido. Feito para Minecraft Bedrock 1.21+.
+
+sp.ui.root.title=§l§aSP§r §lSurvival Plus
+sp.ui.root.body=§7Escolha uma opção:\n§8• §fGuia do Pack §7— como usar tudo\n§8• §fPainel de Otimização §7— ajustes do mundo\n§8• §fKit Inicial §7— itens de presente
+sp.ui.root.guide=§fGuia do Pack
+sp.ui.root.optimize=§fPainel de Otimização
+sp.ui.root.starter=§fKit Inicial
+
+sp.ui.opt.title=§l§aPainel de Otimização
+sp.ui.opt.body=§7Ative/desative ajustes pensados para deixar o jogo mais leve e confortável.\n§8Algumas opções afetam o mundo inteiro.
+sp.ui.opt.fog=§7Sem efeitos de névoa/partículas extras
+sp.ui.opt.rain=Parar chuva e trovões
+sp.ui.opt.insomnia=Sem Phantoms (desliga insônia)
+sp.ui.opt.bats=Menos mobs naturais (economia de CPU)
+sp.ui.opt.weather=Aplicar
+sp.ui.opt.saved=§aConfigurações salvas!
+sp.ui.opt.applied=§aOtimização aplicada neste mundo.
+
+sp.ui.help.title=§l§aGuia do Pack
+sp.ui.help.body=§7Bem-vindo ao §aSurvival Plus§7!\n\n§fItens:\n§8• §bPicareta de Veios§7: mina um veio inteiro de carvão/ferro/cobre/diamante conforme o nível.\n§8• §6Picareta Fundidora§7: minérios brutos já refinam ao minerar.\n§8• §aMachado Lenhador§7: derruba a árvore inteira.\n§8• §dVarinha do Construtor§7: constrói/remove paredes inteiras agachado.\n§8• §eBússola do Explorador§7: aponte para o horizonte para achar estruturas.\n§8• §fTocha do Minerador§7: veios brilhantes, protege a mina.\n\n§fDicas:\n§8• Segure §fagachar§7 + usar a varinha para puxar/remover blocos.\n§8• A Picareta de Veios melhora na bigorna.\n§8• Pegue o kit inicial no menu principal.
+sp.ui.help.close=Fechar
+
+sp.item.vein_pickaxe=A picareta que enfeitiça veios
+sp.item.vein_pickaxe.lvl1=§bNível 1§8 · 12 blocos · picareta com pouca durabilidade
+sp.item.vein_pickaxe.lvl2=§bNível 2§8 · 24 blocos · até 75% de durabilidade
+sp.item.vein_pickaxe.lvl3=§bNível 3§8 · 40 blocos · acima de 75% de durabilidade
+sp.item.vein_pickaxe.max=§eNível máximo alcançado. Use para minerar veios inteiros.
+sp.item.vein_pickaxe.tip=§7Agache + use para trocar o modo (auto/branco)
+sp.item.smelter.tip=§7Mina e refina: carvão vira carvão vegetal refinado, ferro vira lingote
+sp.item.lumber.tip=§7Agache para cortar apenas o tronco
+sp.item.wand.tip=§7Olhe para uma parede e use para construir. Agachado: remove.
+sp.item.compass.tip=§7Use para localizar estruturas próximas
+sp.item.torch.tip=§7Coloque em minas: os veios ficam radiantes
+
+item.sp:vein_pickaxe=Picareta de Veios
+item.sp:smelter_pickaxe=Picareta Fundidora
+item.sp:lumber_axe=Machado Lenhador
+item.sp:builder_wand=Varinha do Construtor
+item.sp:explorer_compass=Bússola do Explorador
+item.sp:miner_torch=Tocha do Minerador
+item.sp:guide_book=Livro-Guia SP
+sp.ui.help.build=Dicas de construção
+
+item.sp:vein_essence=Essência de Veio
+item.sp:prism_crystal=Cristal Prismático
+item.sp:vein_essence.tip=Item raro dropado por veios completos
+item.sp:prism_crystal.tip=Use para melhorar ferramentas na forja
+
+tile.sp:vein_block.name.name=Bloco de Veio
+tile.sp:emerald_bricks.name.name=Tijolos de Esmeralda
+tile.sp:crystal_bricks.name.name=Tijolos de Cristal
+tile.sp:moss_bricks.name.name=Tijolos Musgosos
+sp.ui.opt.fire=Sem propagação de fogo

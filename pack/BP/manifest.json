@@ -1,0 +1,71 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "§lSP§r Survival Plus",
+    "description": "§aOtimização §7| §bConstrução §7| §eMineração\n§7Selecionar este pack ativa também o §aSP Resource Pack§7.",
+    "uuid": "e1202297-3f53-4e8a-bab9-03915a6bac72",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      40
+    ]
+  },
+  "modules": [
+    {
+      "description": "Itens, receitas, loot, comércio e scripts do SP.",
+      "type": "data",
+      "uuid": "4a14caad-d4e9-4aa4-94c1-fdf9f3ed06fa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "description": "Scripts (Script API estável)",
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "741abee1-4393-404e-9644-1a0730dedfa2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "434ea20d-ef38-4e68-bfc1-07c89543ea02",
+      "version": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.12.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "1.2.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "SP Modpack Team"
+    ],
+    "license": "MIT",
+    "generated_with": {
+      "sp_build": [
+        "1.0.0"
+      ]
+    }
+  }
+}

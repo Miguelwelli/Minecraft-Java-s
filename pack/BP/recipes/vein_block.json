@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "sp:vein_block" },
+    "tags": ["crafting_table"],
+    "pattern": ["EEE", "EDE", "EEE"],
+    "key": {
+      "E": { "item": "sp:vein_essence" },
+      "D": { "item": "minecraft:diamond_block" }
+    },
+    "unlock": [{ "item": "sp:vein_essence" }],
+    "result": { "item": "sp:vein_block" }
+  }
+}

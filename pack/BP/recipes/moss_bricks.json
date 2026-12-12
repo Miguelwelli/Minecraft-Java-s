@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sp:moss_bricks"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "MS",
+      "SM"
+    ],
+    "key": {
+      "M": {
+        "item": "minecraft:moss_block"
+      },
+      "S": {
+        "item": "minecraft:stone_bricks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:moss_block"
+      }
+    ],
+    "result": {
+      "item": "sp:moss_bricks",
+      "count": 4
+    }
+  }
+}

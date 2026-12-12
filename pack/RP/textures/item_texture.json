@@ -1,0 +1,33 @@
+{
+  "resource_pack_name": "sp_survival_plus",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "sp_vein_pickaxe": {
+      "textures": "textures/items/sp_vein_pickaxe"
+    },
+    "sp_smelter_pickaxe": {
+      "textures": "textures/items/sp_smelter_pickaxe"
+    },
+    "sp_lumber_axe": {
+      "textures": "textures/items/sp_lumber_axe"
+    },
+    "sp_builder_wand": {
+      "textures": "textures/items/sp_builder_wand"
+    },
+    "sp_explorer_compass": {
+      "textures": "textures/items/sp_explorer_compass"
+    },
+    "sp_miner_torch": {
+      "textures": "textures/items/sp_miner_torch"
+    },
+    "sp_guide_book": {
+      "textures": "textures/items/sp_guide_book"
+    },
+    "sp_vein_essence": {
+      "textures": "textures/items/sp_vein_essence"
+    },
+    "sp_prism_crystal": {
+      "textures": "textures/items/sp_prism_crystal"
+    }
+  }
+}

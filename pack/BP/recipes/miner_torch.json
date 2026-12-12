@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "sp:miner_torch" },
+    "tags": ["crafting_table"],
+    "pattern": ["C", "T"],
+    "key": {
+      "C": { "item": "minecraft:coal" },
+      "T": { "item": "minecraft:torch" }
+    },
+    "unlock": [{ "item": "minecraft:torch" }],
+    "result": { "item": "sp:miner_torch", "count": 2 }
+  }
+}

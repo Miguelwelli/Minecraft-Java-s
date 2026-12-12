@@ -1,0 +1,32 @@
+{
+  "name": "sp-survival-plus",
+  "version": "1.0.0",
+  "description": "Add-on completo para Minecraft Bedrock: otimização, construção e mineração.",
+  "main": "index.js",
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "validate": "python3 tools/validate.py",
+    "sim": "node tools/sim/run.mjs",
+    "build": "bash tools/build.sh",
+    "assets": "python3 tools/gen_assets.py",
+    "ci": "npm run check && npm run validate && npm run sim && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Miguelwelli/Minecraft-Java-s.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Miguelwelli/Minecraft-Java-s/issues"
+  },
+  "homepage": "https://github.com/Miguelwelli/Minecraft-Java-s#readme",
+  "devDependencies": {
+    "@minecraft/server": "^1.12.0",
+    "@minecraft/server-ui": "^1.2.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

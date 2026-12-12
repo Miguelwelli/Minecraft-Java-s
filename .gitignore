@@ -1,0 +1,6 @@
+node_modules/
+Horizon-iPhone-*.zip
+tools/__pycache__/
+__pycache__/
+tools/sim/node_modules/
+tools/sim/scripts/

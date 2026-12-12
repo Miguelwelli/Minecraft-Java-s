@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "§lSP§r Survival Plus §7(RP)",
+    "description": "Ícones, partículas, textos e micro-otimizações visuais do §aSP Survival Plus§7.",
+    "uuid": "434ea20d-ef38-4e68-bfc1-07c89543ea02",
+    "version": [
+      1,
+      0,
+      2
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      40
+    ]
+  },
+  "modules": [
+    {
+      "description": "Texturas, partículas e localização.",
+      "type": "resources",
+      "uuid": "5d0a5f3c-2f6e-4c8e-9a55-7b1e2f3a4c6d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "SP Modpack Team"
+    ],
+    "license": "MIT"
+  }
+}

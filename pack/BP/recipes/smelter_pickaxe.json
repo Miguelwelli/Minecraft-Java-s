@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "sp:smelter_pickaxe" },
+    "tags": ["crafting_table"],
+    "pattern": ["BBB", " S ", " S "],
+    "key": {
+      "B": { "item": "minecraft:blaze_rod" },
+      "S": { "item": "minecraft:stick" }
+    },
+    "unlock": [{ "item": "minecraft:blaze_rod" }],
+    "result": { "item": "sp:smelter_pickaxe" }
+  }
+}

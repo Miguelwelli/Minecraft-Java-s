@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sp:prism_crystal"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " E ",
+      "EDE",
+      " E "
+    ],
+    "key": {
+      "E": {
+        "item": "sp:vein_essence"
+      },
+      "D": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sp:vein_essence"
+      }
+    ],
+    "result": {
+      "item": "sp:prism_crystal"
+    }
+  }
+}
