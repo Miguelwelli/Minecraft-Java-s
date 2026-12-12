@@ -12,13 +12,14 @@ Feito 100% em packs de comportamento + recursos (sem mods externos, sem clientes
 1. Baixe **`SP-Survival-Plus.mcaddon`** (na pasta `dist/` ou na página de releases).
 2. Toque duas vezes / abra o arquivo → o Minecraft importa os dois packs automaticamente.
 3. Crie ou edite um mundo → **Pacotes de Comportamento** → ative *SP Survival Plus (BP)*. O pack de recursos é ativado junto.
-4. Certifique-se de que **Experimentos** *Beta APIs* estão **ativados** (necessário para scripts).
+4. **Nenhum experimento é necessário.** O pack usa apenas APIs estáveis
+   (`@minecraft/server` 1.12.0 / `server-ui` 1.2.0) — não precisa ligar "Beta APIs".
 5. Entre no mundo. O menu inicial abre sozinho na primeira entrada.
 
 ### Opção 2 — pastas soltas (dev / servidor)
 Copie `pack/BP` para `development_behavior_packs/SP_Survival_Plus_BP` e `pack/RP` para `development_resource_packs/SP_Survival_Plus_RP`, depois ative o BP no mundo.
 
-> ⚠️ Servidores dedicados (Bedrock Dedicated Server) também precisam de `@minecraft/server` 1.12.0 e `@minecraft/server-ui` 1.2.0 — os packs já declaram essas dependências no manifest, então só é necessário habilitar "Beta APIs" nas propriedades do servidor.
+> Servidores dedicados (Bedrock Dedicated Server): não há nada extra a configurar. Os packs já declaram `@minecraft/server` **1.12.0** e `@minecraft/server-ui` **1.2.0**, ambas versões **estáveis** — não exigem o experimento "Beta APIs".
 
 ---
 

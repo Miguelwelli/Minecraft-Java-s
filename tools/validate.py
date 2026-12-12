@@ -51,6 +51,25 @@ rp = check_manifest(os.path.join(RP, "manifest.json"), "RP")
 bp_deps = {d.get("uuid") for d in (bp or {}).get("dependencies", []) if "uuid" in d}
 if rp and (rp["header"]["uuid"] not in bp_deps):
     errors.append("BP não depende do RP (uuid do RP ausente nas dependências)")
+# dependências de script stable vs beta
+if bp:
+    for dep in bp.get("dependencies", []):
+        name = dep.get("module_name")
+        ver = str(dep.get("version", ""))
+        if name and name.startswith("@minecraft/") and ver.endswith("-beta"):
+            warnings.append(
+                f"BP depende de {name} {ver} (beta): o mundo precisa do experimento 'Beta APIs'. "
+                "Prefira a versão estável equivalente."
+            )
+
+if rp and bp:
+    for dep in bp.get("dependencies", []):
+        if dep.get("uuid") == rp["header"]["uuid"]:
+            if list(dep.get("version", [])) != list(rp["header"]["version"]):
+                errors.append(
+                    f"dependência do RP no BP está em {dep.get('version')}, "
+                    f"mas o RP está em {rp['header']['version']} (o jogo rejeita a dependência)"
+                )
 
 # ---------- itens ----------
 texture_map = load(os.path.join(RP, "textures", "item_texture.json")) or {"texture_data": {}}
