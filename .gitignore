@@ -1,5 +1,4 @@
 node_modules/
-dist/*.mcaddon
 Horizon-iPhone-*.zip
 tools/__pycache__/
 __pycache__/
