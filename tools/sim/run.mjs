@@ -25,7 +25,7 @@ for (const f of fs.readdirSync(scriptsDir)) {
 }
 
 let failed = 0;
-for (const test of ["test.mjs", "test2.mjs"]) {
+for (const test of ["test.mjs", "test2.mjs", "test3.mjs"]) {
   console.log(`\n### ${test}`);
   const r = spawnSync(process.execPath, [path.join(here, test)], { cwd: here, stdio: "inherit" });
   if (r.status !== 0) failed++;

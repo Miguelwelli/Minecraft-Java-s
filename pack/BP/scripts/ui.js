@@ -1,5 +1,5 @@
 // SP Survival Plus - menus
-import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { world } from "@minecraft/server";
 import { tell, playSound, getWorldFlag, setWorldFlag } from "./util.js";
 
@@ -77,7 +77,7 @@ export async function openGuide(player) {
       "§8• §f/scriptevent sp:menu §7— abre este menu\n" +
       "§8• §f/scriptevent sp:kit §7— kit inicial\n" +
       "§8• §f/scriptevent sp:opt §7— otimização\n\n" +
-      "§8Receitas: capítulo §fBásicos§7 + Livro-Guia."
+      "§8Receitas: use o livro de receitas do crafting (§fBásicos§7)."
     )
     .button("§fDicas de Construção", TEX.wand)
     .button("§fDicas de Mineração", TEX.compass)
