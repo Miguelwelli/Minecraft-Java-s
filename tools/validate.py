@@ -239,6 +239,35 @@ for p in glob.glob(os.path.join(BP, "loot_tables", "**", "*.json"), recursive=Tr
     if "pools" not in d and "entries" not in d:
         warnings.append(f"{os.path.relpath(p, ROOT)}: sem pools/entries")
 
+# ---------- texturas e partículas ----------
+for label, json_name in (("item", "item_texture.json"), ("terreno", "terrain_texture.json")):
+    data = load(os.path.join(RP, "textures", json_name)) or {"texture_data": {}}
+    for key, entry in data.get("texture_data", {}).items():
+        tex = entry.get("textures") if isinstance(entry, dict) else None
+        if isinstance(tex, str) and not os.path.exists(os.path.join(RP, tex + ".png")):
+            errors.append(f"{json_name}: {key} aponta para textura ausente ({tex}.png)")
+
+pdir = os.path.join(RP, "particles")
+declared_particles = set()
+if os.path.isdir(pdir):
+    for p in glob.glob(os.path.join(pdir, "*.json")):
+        d = load(p) or {}
+        ident = d.get("particle_effect", {}).get("description", {}).get("identifier")
+        if ident:
+            declared_particles.add(ident)
+
+used_particles = set()
+for p in glob.glob(os.path.join(BP, "scripts", "*.js")):
+    src = open(p, encoding="utf-8").read()
+    used_particles.update(re.findall(r'spawnParticle\(\s*"([^"]+)"', src))
+    used_particles.update(re.findall(r'particle\([^,]+,\s*"([^"]+)"', src))
+
+for pid in used_particles:
+    if pid.startswith("minecraft:"):
+        continue
+    if pid not in declared_particles:
+        errors.append(f"partícula '{pid}' usada nos scripts mas não declarada em RP/particles")
+
 # ---------- idioma ----------
 lang_pt = open(os.path.join(RP, "texts", "pt_BR.lang"), encoding="utf-8").read()
 lang_en = open(os.path.join(RP, "texts", "en_US.lang"), encoding="utf-8").read()

@@ -56,7 +56,7 @@ export function onTorchUse(event) {
   }
   activeTorches.set(keyOf(dim, pos), { dim, pos, ticks: TORCH_LIFE_TICKS });
   ensureTicker();
-  particle(dim, "sp_amber_dust", { x: pos.x + 0.5, y: pos.y + 0.7, z: pos.z + 0.5 });
+  particle(dim, "sp:amber_dust", { x: pos.x + 0.5, y: pos.y + 0.7, z: pos.z + 0.5 });
   playSound(player, "fire.ignite", 1.1, 0.7);
   player.onScreenDisplay.setActionBar("§6🔥 Tocha do Minerador acesa! Veios ao redor agora brilham.");
 }
