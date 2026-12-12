@@ -10,7 +10,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_lumber_axe"
+        "textures": {
+          "default": "sp_lumber_axe"
+        }
       },
       "minecraft:display_name": {
         "value": "item.sp:lumber_axe"
@@ -62,10 +64,7 @@
           "minecraft:is_axe",
           "minecraft:diamond_tier"
         ]
-      },
-      "minecraft:custom_components": [
-        "sp:lumberjack"
-      ]
+      }
     }
   }
 }

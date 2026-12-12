@@ -95,6 +95,26 @@ Copie `pack/BP` para `development_behavior_packs/SP_Survival_Plus_BP` e `pack/RP
 
 ---
 
+## 💱 Comércio
+
+As tabelas **`trading/economy_trades/tool_smith_trades.json`** e **`weapon_smith_trades.json`** substituem as dos ferreiros vanilla e liberam os itens do pack em troca de esmeraldas + materiais:
+
+| Tier (XP do villager) | Item do pack adicionado |
+|---|---|
+| **0** (novato) | Picareta de Veios, Tocha do Minerador *(ferreiro)* · Varinha, Livro-Guia *(armeiro)* |
+| **10** (aprendiz) | Machado Lenhador *(ferreiro)* |
+| **70** (oficial) | Picareta Fundidora *(ferreiro)* |
+| **150** (mestre) | Bússola do Explorador *(ferreiro)* |
+| **250** (lenda) | Cristal Prismático — 14 esmeraldas + 1 Essência *(ferreiro)* / 10 + 1 *(armeiro)* |
+
+Todas as trades **vanilla** dos dois vilões foram preservadas: os itens do pack entram como grupos extras em cada tier.
+
+> As tabelas seguem o esquema vanilla (`tiers → groups → trades`) e **substituem** as originais: no Bedrock, basta colocar um arquivo com o mesmo nome e caminho do vanilla dentro do behavior pack para sobrescrevê-lo. As tabelas do pack incluem as trades originais do ferreiro/armeiro **mais** os itens do SP.
+>
+> ⚠️ Villagers **já existentes** no mundo mantêm as trades antigas — gere novos villagers (ou novos vilarejos) para ver as trades do pack.
+
+---
+
 ## 🗂️ Estrutura do repositório
 
 ```
@@ -103,11 +123,11 @@ pack/
 │   ├── manifest.json
 │   ├── items/                 # 9 itens customizados
 │   ├── blocks/                # 4 blocos customizados
-│   ├── recipes/               # 13 receitas
+│   ├── recipes/               # 12 receitas
 │   ├── loot_tables/           # sp_drops / sp_logs / sp_smelter
 │   ├── functions/sp_kit.mcfunction
-│   ├── trading/               # tabelas de comércio (ferreiro/armeiro)
-│   └── scripts/               # 12 módulos JS (main, ui, vein_miner, …)
+│   ├── trading/economy_trades/ # ferreiro e armeiro (esquema vanilla)
+│   └── scripts/               # 14 módulos JS (main, ui, vein_miner, …)
 └── RP/                        # Resource Pack (texturas, sons, textos)
     ├── manifest.json
     ├── textures/              # ícones de itens + texturas de blocos

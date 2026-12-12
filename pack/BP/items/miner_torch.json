@@ -9,17 +9,16 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_miner_torch"
+        "textures": {
+          "default": "sp_miner_torch"
+        }
       },
       "minecraft:display_name": {
         "value": "item.sp:miner_torch"
       },
       "minecraft:max_stack_size": 16,
       "minecraft:hand_equipped": true,
-      "minecraft:glint": true,
-      "minecraft:custom_components": [
-        "sp:miner_torch"
-      ]
+      "minecraft:glint": true
     }
   }
 }

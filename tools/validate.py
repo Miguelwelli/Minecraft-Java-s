@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Validação estrutural do pack (JSON, manifest, referências, .lang)."""
+"""Validação estrutural do pack SP Survival Plus.
+
+Checa: manifests/UUIDs, ícones e texturas de bloco, loot tables,
+receitas (itens e blocos), tabelas de comércio, chaves de idioma
+e imports/entry dos scripts.
+"""
 import json, os, re, sys, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -7,134 +12,276 @@ BP = os.path.join(ROOT, "pack", "BP")
 RP = os.path.join(ROOT, "pack", "RP")
 errors, warnings = [], []
 
+NS_SAFE = ("minecraft:", "sp:")
+
+
 def load(p):
     try:
         return json.load(open(p, encoding="utf-8"))
     except Exception as e:
-        errors.append(f"JSON inválido: {p}: {e}")
+        errors.append(f"JSON inválido: {os.path.relpath(p, ROOT)}: {e}")
         return None
+
 
 def check_manifest(path, pack_type):
     m = load(path)
-    if not m: return None
-    for k in ("format_version","header","modules"):
-        if k not in m: errors.append(f"{path}: faltando {k}")
+    if not m:
+        return None
+    for k in ("format_version", "header", "modules"):
+        if k not in m:
+            errors.append(f"{path}: faltando {k}")
     h = m.get("header", {})
-    for k in ("name","description","uuid","version"):
-        if k not in h: errors.append(f"{path}: header.{k} ausente")
-    if not re.match(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", str(h.get("uuid",""))):
+    for k in ("name", "description", "uuid", "version"):
+        if k not in h:
+            errors.append(f"{path}: header.{k} ausente")
+    if not re.match(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", str(h.get("uuid", ""))):
         errors.append(f"{path}: uuid inválido")
     types = [mo.get("type") for mo in m.get("modules", [])]
-    if pack_type == "BP" and "data" not in types: errors.append(f"{path}: módulo data ausente")
-    if pack_type == "RP" and "resources" not in types: errors.append(f"{path}: módulo resources ausente")
+    if pack_type == "BP" and "data" not in types:
+        errors.append(f"{path}: módulo data ausente")
+    if pack_type == "RP" and "resources" not in types:
+        errors.append(f"{path}: módulo resources ausente")
     return m
 
-bp = check_manifest(os.path.join(BP,"manifest.json"), "BP")
-rp = check_manifest(os.path.join(RP,"manifest.json"), "RP")
 
-# dependências cruzadas
-bp_deps = {d.get("uuid") for d in (bp or {}).get("dependencies",[]) if "uuid" in d}
+bp = check_manifest(os.path.join(BP, "manifest.json"), "BP")
+rp = check_manifest(os.path.join(RP, "manifest.json"), "RP")
+
+# ---------- dependências cruzadas ----------
+bp_deps = {d.get("uuid") for d in (bp or {}).get("dependencies", []) if "uuid" in d}
 if rp and (rp["header"]["uuid"] not in bp_deps):
     errors.append("BP não depende do RP (uuid do RP ausente nas dependências)")
 
-# itens: ids únicos e ícones existentes
-texture_map = load(os.path.join(RP,"textures","item_texture.json")) or {"texture_data":{}}
-tex_paths = set()
-for k,v in texture_map.get("texture_data",{}).items():
-    t = v.get("textures")
-    if isinstance(t,str): tex_paths.add(k)
-    elif isinstance(t,list):
-        for x in t: tex_paths.add(x)
+# ---------- itens ----------
+texture_map = load(os.path.join(RP, "textures", "item_texture.json")) or {"texture_data": {}}
+tex_keys = set(texture_map.get("texture_data", {}))
 
-item_ids=set()
-for p in glob.glob(os.path.join(BP,"items","*.json")):
-    d=load(p)
-    if not d: continue
-    it=d.get("minecraft:item",{})
-    ident=it.get("description",{}).get("identifier")
-    if not ident: errors.append(f"{p}: identifier ausente"); continue
-    if ident in item_ids: errors.append(f"{p}: identifier duplicado {ident}")
+item_ids = set()
+for p in glob.glob(os.path.join(BP, "items", "*.json")):
+    d = load(p)
+    if not d:
+        continue
+    it = d.get("minecraft:item", {})
+    ident = it.get("description", {}).get("identifier")
+    if not ident:
+        errors.append(f"{os.path.relpath(p, ROOT)}: identifier ausente")
+        continue
+    if ident in item_ids:
+        errors.append(f"{os.path.relpath(p, ROOT)}: identifier duplicado {ident}")
     item_ids.add(ident)
-    # ícone
-    icon = it.get("components",{}).get("minecraft:icon")
+
+    fmt = str(d.get("format_version", ""))
+    if fmt and tuple(int(x) for x in fmt.split(".") if x.isdigit()) < (1, 21, 30):
+        components = it.get("components", {})
+        if "minecraft:rarity" in components:
+            errors.append(f"{os.path.relpath(p, ROOT)}: minecraft:rarity exige format_version >= 1.21.30 (é {fmt})")
+
+    cc = it.get("components", {}).get("minecraft:custom_components")
+    if cc:
+        errors.append(
+            f"{os.path.relpath(p, ROOT)}: declara custom_components {cc} mas nenhum módulo "
+            "registra esse componente — remova a declaração"
+        )
+
+    icon = it.get("components", {}).get("minecraft:icon")
     if icon is None:
-        warnings.append(f"{p}: sem minecraft:icon")
+        warnings.append(f"{os.path.relpath(p, ROOT)}: sem minecraft:icon")
+    elif isinstance(icon, str):
+        if icon not in tex_keys:
+            errors.append(f"{os.path.relpath(p, ROOT)}: textura '{icon}' não existe em item_texture.json")
     else:
-        key = icon if isinstance(icon,str) else icon.get("textures",{}).get("default")
-        if key and key not in tex_paths:
-            errors.append(f"{p}: textura '{key}' não existe em item_texture.json")
+        # schema 1.20.60+: objeto usa a chave "textures" (plural), não "texture"
+        if "texture" in icon:
+            errors.append(f"{os.path.relpath(p, ROOT)}: minecraft:icon deve usar 'textures' (plural), não 'texture'")
+            key = icon.get("texture")
+        else:
+            key = (icon.get("textures") or {}).get("default")
+        if key and key not in tex_keys:
+            errors.append(f"{os.path.relpath(p, ROOT)}: textura '{key}' não existe em item_texture.json")
 
-# blocos: loot e terrain texture
-terrain = load(os.path.join(RP,"textures","terrain_texture.json")) or {"texture_data":{}}
-blocksjson = load(os.path.join(RP,"blocks.json")) or {}
-for p in glob.glob(os.path.join(BP,"blocks","*.json")):
-    d=load(p)
-    if not d: continue
-    b=d.get("minecraft:block",{})
-    comps=b.get("components",{})
-    for mi in comps.get("minecraft:material_instances",{}).values():
-        tex=mi.get("texture")
-        if tex and tex not in terrain.get("texture_data",{}):
-            errors.append(f"{p}: textura de terreno '{tex}' ausente")
-    ident = b.get("description",{}).get("identifier","")
+# ---------- blocos ----------
+terrain = load(os.path.join(RP, "textures", "terrain_texture.json")) or {"texture_data": {}}
+blocksjson = load(os.path.join(RP, "blocks.json")) or {}
+block_ids = set()
+
+for p in glob.glob(os.path.join(BP, "blocks", "*.json")):
+    d = load(p)
+    if not d:
+        continue
+    b = d.get("minecraft:block", {})
+    comps = b.get("components", {})
+    rel = os.path.relpath(p, ROOT)
+
+    for mi in comps.get("minecraft:material_instances", {}).values():
+        tex = mi.get("texture")
+        if tex and tex not in terrain.get("texture_data", {}):
+            errors.append(f"{rel}: textura de terreno '{tex}' ausente")
+
+    ident = b.get("description", {}).get("identifier", "")
+    if ident:
+        block_ids.add(ident)
     if ident and ident not in blocksjson:
-        warnings.append(f"{p}: {ident} não está em RP/blocks.json (som/partículas padrão)")
-    loot=comps.get("minecraft:loot")
+        warnings.append(f"{rel}: {ident} não está em RP/blocks.json (som/partículas padrão)")
+
+    loot = comps.get("minecraft:loot")
     if loot:
-        lp=os.path.join(BP,loot)
-        if not os.path.exists(lp): errors.append(f"{p}: loot table inexistente: {loot}")
-    tags=comps.get("minecraft:tags")
-    if tags is not None and not isinstance(tags,list):
-        errors.append(f"{p}: minecraft:tags deve ser array")
+        if not os.path.exists(os.path.join(BP, loot)):
+            errors.append(f"{rel}: loot table inexistente: {loot}")
 
-# receitas: itens/resultados existem (vanilla e custom)
-vanilla_items = set()
-unknown_ok = set()
-for p in glob.glob(os.path.join(BP,"recipes","*.json")):
-    d=load(p)
-    if not d: continue
-    key=list(d.keys())[1] if len(d)>1 else None
-    rec=d.get(key,{}) if key else {}
-    res=rec.get("result",{})
-    items=[res.get("item")] if isinstance(res,dict) else []
+    tags = comps.get("minecraft:tags")
+    if tags is not None:
+        warnings.append(
+            f"{rel}: minecraft:tags não existe no schema de blocos 1.21.40 "
+            "(só em versões mais novas); remova ou suba o format_version"
+        )
+
+    if "minecraft:destructible_by_mining" in comps:
+        dbm = comps["minecraft:destructible_by_mining"]
+        # 1.21.40 usa seconds_to_destroy; base_time_to_destroy só existe a partir de 1.26.70.
+        if "base_time_to_destroy" in dbm:
+            warnings.append(
+                f"{rel}: base_time_to_destroy só é aceito em format_version >= 1.26.70; "
+                "para 1.21.x use seconds_to_destroy"
+            )
+        if "seconds_to_destroy" not in dbm and "base_time_to_destroy" not in dbm:
+            warnings.append(f"{rel}: destructible_by_mining sem tempo de quebra")
+
+# ---------- receitas ----------
+known_custom = item_ids | block_ids
+for p in glob.glob(os.path.join(BP, "recipes", "*.json")):
+    d = load(p)
+    if not d:
+        continue
+    rec = next((v for k, v in d.items() if k.startswith("minecraft:recipe_")), {})
+    if not rec:
+        errors.append(f"{os.path.relpath(p, ROOT)}: nenhuma chave minecraft:recipe_*")
+        continue
+
+    refs = []
+
     def collect(o):
-        if isinstance(o,dict):
-            if "item" in o: items.append(o["item"])
-            for v in o.values(): collect(v)
-        elif isinstance(o,list):
-            for v in o: collect(v)
-    collect(rec.get("key",{})); collect(rec.get("ingredients",[]))
-    for it in items:
-        if not it: continue
-        if it.startswith("sp:") and it not in item_ids and not os.path.exists(os.path.join(BP,"blocks",it.split(":")[1]+".json")):
-            if it not in ("sp:vein_pickaxe","sp:smelter_pickaxe","sp:lumber_axe","sp:builder_wand","sp:explorer_compass","sp:miner_torch","sp:guide_book","sp:prism_crystal","sp:vein_block","sp:vein_essence"):
-                errors.append(f"{p}: item custom desconhecido {it}")
+        if isinstance(o, dict):
+            if "item" in o:
+                refs.append(o["item"])
+            for v in o.values():
+                collect(v)
+        elif isinstance(o, list):
+            for v in o:
+                collect(v)
 
-# lang: chaves de item presentes
-lang_pt = open(os.path.join(RP,"texts","pt_BR.lang"),encoding="utf-8").read()
-lang_en = open(os.path.join(RP,"texts","en_US.lang"),encoding="utf-8").read()
+    collect(rec.get("key", {}))
+    collect(rec.get("ingredients", []))
+    collect(rec.get("result", {}))
+    if isinstance(rec.get("result"), list):
+        collect(rec["result"])
+
+    for it in refs:
+        if not it:
+            continue
+        if not it.startswith(NS_SAFE):
+            errors.append(f"{os.path.relpath(p, ROOT)}: item sem namespace válido: {it}")
+        elif it.startswith("sp:") and it not in known_custom:
+            errors.append(f"{os.path.relpath(p, ROOT)}: item/bloco custom desconhecido {it}")
+
+# ---------- tabelas de comércio ----------
+tdir = os.path.join(BP, "trading", "economy_trades")
+if os.path.isdir(tdir):
+    for p in glob.glob(os.path.join(tdir, "*.json")):
+        d = load(p)
+        if not d:
+            continue
+        rel = os.path.relpath(p, ROOT)
+        tiers = d.get("tiers")
+        if not isinstance(tiers, list) or not tiers:
+            errors.append(f"{rel}: 'tiers' deve ser uma lista não vazia")
+            continue
+        for tier in tiers:
+            groups = tier.get("groups")
+            if not isinstance(groups, list):
+                errors.append(f"{rel}: tier sem 'groups'")
+                continue
+            for group in groups:
+                for trade in group.get("trades", []):
+                    if not trade.get("wants") or not trade.get("gives"):
+                        errors.append(f"{rel}: trade sem wants/gives")
+                    for side in ("wants", "gives"):
+                        for entry in trade.get(side, []):
+                            item = str(entry.get("item", ""))
+                            if not item.startswith(NS_SAFE):
+                                errors.append(f"{rel}: {side} com item inválido '{item}'")
+                            elif item.startswith("sp:") and item not in known_custom:
+                                errors.append(f"{rel}: {side} referencia item desconhecido '{item}'")
+
+# ---------- loot tables: JSON válido e type válido ----------
+for p in glob.glob(os.path.join(BP, "loot_tables", "**", "*.json"), recursive=True):
+    d = load(p)
+    if not d:
+        continue
+    if "pools" not in d and "entries" not in d:
+        warnings.append(f"{os.path.relpath(p, ROOT)}: sem pools/entries")
+
+# ---------- idioma ----------
+lang_pt = open(os.path.join(RP, "texts", "pt_BR.lang"), encoding="utf-8").read()
+lang_en = open(os.path.join(RP, "texts", "en_US.lang"), encoding="utf-8").read()
+
 for ident in item_ids:
     key = f"item.{ident}="
-    if key not in lang_pt: errors.append(f"pt_BR.lang: falta {key}")
-    if key not in lang_en: errors.append(f"en_US.lang: falta {key}")
+    if key not in lang_pt:
+        errors.append(f"pt_BR.lang: falta {key}")
+    if key not in lang_en:
+        errors.append(f"en_US.lang: falta {key}")
 
-# scripts: imports relativos existem
-for p in glob.glob(os.path.join(BP,"scripts","*.js")):
-    src=open(p,encoding="utf-8").read()
+for ident in block_ids:
+    short = ident.split(":")[1]
+    key = f"tile.{ident}.name.name="
+    if key not in lang_pt:
+        errors.append(f"pt_BR.lang: falta {key}")
+    if key not in lang_en:
+        errors.append(f"en_US.lang: falta {key}")
+
+# ---------- scripts ----------
+for p in glob.glob(os.path.join(BP, "scripts", "*.js")):
+    src = open(p, encoding="utf-8").read()
+    rel = os.path.relpath(p, ROOT)
     for m in re.finditer(r'from\s+"(\./[^"]+)"', src):
-        tgt=os.path.join(os.path.dirname(p), m.group(1))
-        if not os.path.exists(tgt): errors.append(f"{p}: import inexistente {m.group(1)}")
+        if not os.path.exists(os.path.join(os.path.dirname(p), m.group(1))):
+            errors.append(f"{rel}: import inexistente {m.group(1)}")
+    for m in re.finditer(r'loot spawn [^`]*loot "(sp_[a-z_]+)/', src):
+        if "/" in m.group(1) or "\n" in m.group(1):
+            errors.append(f"{rel}: caminho de loot inválido {m.group(1)}")
 
-# manifest entry
+loot_names = set()
+for p in glob.glob(os.path.join(BP, "loot_tables", "**", "*.json"), recursive=True):
+    rel = os.path.relpath(p, os.path.join(BP, "loot_tables"))[:-5].replace(os.sep, "/")
+    loot_names.add(rel)
+for p in glob.glob(os.path.join(BP, "scripts", "*.js")):
+    src = open(p, encoding="utf-8").read()
+    rel = os.path.relpath(p, ROOT)
+    for m in re.finditer(r'loot "(sp_[a-z_]+)/([a-z_]+)\\"', src):
+        expected = f"{m.group(1)}/{m.group(2)}"
+        if expected not in loot_names:
+            errors.append(f"{rel}: loot table inexistente '{expected}'")
+    for m in re.finditer(r'loot "(sp_[a-z_]+)/(\$\{[a-z_]+\})', src):
+        prefix = m.group(1)
+        if not any(n.startswith(prefix + "/") for n in loot_names):
+            errors.append(f"{rel}: diretório de loot inexistente '{prefix}'")
+
 if bp:
-    entries=[mo.get("entry") for mo in bp["modules"] if mo.get("type")=="script"]
-    for e in entries:
-        if e and not os.path.exists(os.path.join(BP,e)):
-            errors.append(f"entry de script não existe: {e}")
+    for mo in bp["modules"]:
+        if mo.get("type") == "script":
+            e = mo.get("entry")
+            if e and not os.path.exists(os.path.join(BP, e)):
+                errors.append(f"entry de script não existe: {e}")
 
+# ---------- saída ----------
 print(f"Itens: {len(item_ids)}")
+print(f"Blocos: {len(block_ids)}")
+print(f"Receitas: {len(glob.glob(os.path.join(BP, 'recipes', '*.json')))}")
+print(f"Loot tables: {len(loot_names)}")
 print(f"Erros: {len(errors)}")
-for e in errors: print("  ✗", e)
+for e in errors:
+    print("  ✗", e)
 print(f"Avisos: {len(warnings)}")
-for w in warnings[:10]: print("  !", w)
+for w in warnings[:10]:
+    print("  !", w)
 sys.exit(1 if errors else 0)

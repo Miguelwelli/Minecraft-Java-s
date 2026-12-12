@@ -3,20 +3,28 @@
   "minecraft:block": {
     "description": {
       "identifier": "sp:vein_block",
-      "menu_category": { "category": "construction" }
+      "menu_category": {
+        "category": "construction"
+      }
     },
     "components": {
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:material_instances": {
-        "*": { "texture": "sp_vein_block", "render_method": "opaque" }
+        "*": {
+          "texture": "sp_vein_block",
+          "render_method": "opaque"
+        }
       },
-      "minecraft:destructible_by_mining": { "base_time_to_destroy": 2.5 },
-      "minecraft:destructible_by_explosion": { "explosion_resistance": 6 },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
       "minecraft:map_color": "#4aedd9",
       "minecraft:light_emission": 9,
       "minecraft:light_dampening": 15,
-      "minecraft:loot": "loot_tables/sp_drops/vein_block.json",
-      "minecraft:tags": ["minecraft:is_pickaxe_item_destructible", "stone"]
+      "minecraft:loot": "loot_tables/sp_drops/vein_block.json"
     }
   }
 }

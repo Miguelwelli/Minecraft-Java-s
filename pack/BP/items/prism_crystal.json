@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_prism_crystal"
+        "textures": {
+          "default": "sp_prism_crystal"
+        }
       },
       "minecraft:display_name": {
         "value": "item.sp:prism_crystal"

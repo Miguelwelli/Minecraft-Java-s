@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_builder_wand"
+        "textures": {
+          "default": "sp_builder_wand"
+        }
       },
       "minecraft:display_name": {
         "value": "item.sp:builder_wand"
@@ -39,10 +41,7 @@
         "slot": "shears",
         "value": 10
       },
-      "minecraft:glint": true,
-      "minecraft:custom_components": [
-        "sp:builder"
-      ]
+      "minecraft:glint": true
     }
   }
 }

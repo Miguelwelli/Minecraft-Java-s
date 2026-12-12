@@ -16,18 +16,14 @@
         }
       },
       "minecraft:destructible_by_mining": {
-        "base_time_to_destroy": 1.2
+        "seconds_to_destroy": 1.2
       },
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 6
       },
       "minecraft:map_color": "#4aedd9",
       "minecraft:light_dampening": 15,
-      "minecraft:loot": "loot_tables/sp_drops/crystal_bricks.json",
-      "minecraft:tags": [
-        "minecraft:is_pickaxe_item_destructible",
-        "stone"
-      ]
+      "minecraft:loot": "loot_tables/sp_drops/crystal_bricks.json"
     }
   }
 }

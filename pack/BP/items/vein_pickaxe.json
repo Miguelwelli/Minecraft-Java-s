@@ -10,7 +10,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_vein_pickaxe"
+        "textures": {
+          "default": "sp_vein_pickaxe"
+        }
       },
       "minecraft:display_name": {
         "value": "item.sp:vein_pickaxe"
@@ -69,10 +71,7 @@
           "minecraft:is_pickaxe",
           "minecraft:iron_tier"
         ]
-      },
-      "minecraft:custom_components": [
-        "sp:vein_miner"
-      ]
+      }
     }
   }
 }

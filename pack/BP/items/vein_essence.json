@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_vein_essence"
+        "textures": {
+          "default": "sp_vein_essence"
+        }
       },
       "minecraft:display_name": {
         "value": "item.sp:vein_essence"

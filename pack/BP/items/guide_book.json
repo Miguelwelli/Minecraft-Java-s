@@ -9,17 +9,16 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_guide_book"
+        "textures": {
+          "default": "sp_guide_book"
+        }
       },
       "minecraft:display_name": {
         "value": "item.sp:guide_book"
       },
       "minecraft:max_stack_size": 1,
       "minecraft:hand_equipped": true,
-      "minecraft:glint": true,
-      "minecraft:custom_components": [
-        "sp:guide"
-      ]
+      "minecraft:glint": true
     }
   }
 }
