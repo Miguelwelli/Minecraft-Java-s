@@ -9,7 +9,8 @@ Feito 100% em packs de comportamento + recursos (sem mods externos, sem clientes
 ## 📦 Download e instalação
 
 ### Opção 1 — `.mcaddon` (recomendado)
-1. Baixe **`SP-Survival-Plus.mcaddon`** (na pasta `dist/` ou na página de releases).
+1. Baixe **[SP-Survival-Plus.mcaddon](dist/SP-Survival-Plus.mcaddon)**
+   (também disponível na [release v1.0.0](../../releases/tag/sp-v1.0.0)).
 2. Toque duas vezes / abra o arquivo → o Minecraft importa os dois packs automaticamente.
 3. Crie ou edite um mundo → **Pacotes de Comportamento** → ative *SP Survival Plus (BP)*. O pack de recursos é ativado junto.
 4. **Nenhum experimento é necessário.** O pack usa apenas APIs estáveis
@@ -143,7 +144,7 @@ tools/
 ├── validate.py                # validador estrutural do pack
 └── build.sh                   # empacota o .mcaddon
 dist/
-└── SP-Survival-Plus.mcaddon   # artefato pronto para importar
+└── SP-Survival-Plus.mcaddon   # artefato pronto para importar (versionado)
 ```
 
 ---
