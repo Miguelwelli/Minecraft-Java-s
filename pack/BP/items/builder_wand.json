@@ -37,10 +37,6 @@
           }
         ]
       },
-      "minecraft:enchantable": {
-        "slot": "shears",
-        "value": 10
-      },
       "minecraft:glint": true
     }
   }

@@ -118,6 +118,48 @@ for p in glob.glob(os.path.join(BP, "items", "*.json")):
         if key and key not in tex_keys:
             errors.append(f"{os.path.relpath(p, ROOT)}: textura '{key}' não existe em item_texture.json")
 
+# ---------- tags de ferramenta (padrão canônico do Bedrock) ----------
+VALID_TIERS = {
+    "minecraft:wooden_tier", "minecraft:stone_tier", "minecraft:copper_tier",
+    "minecraft:iron_tier", "minecraft:golden_tier", "minecraft:diamond_tier",
+    "minecraft:netherite_tier", "minecraft:leather_tier", "minecraft:chainmail_tier",
+}
+TOOL_KINDS = {
+    "minecraft:is_pickaxe": "pickaxe",
+    "minecraft:is_axe": "axe",
+    "minecraft:is_shovel": "shovel",
+    "minecraft:is_hoe": "hoe",
+    "minecraft:is_sword": "sword",
+}
+for p in glob.glob(os.path.join(BP, "items", "*.json")):
+    d = load(p)
+    if not d:
+        continue
+    rel = os.path.relpath(p, ROOT)
+    comps = d.get("minecraft:item", {}).get("components", {})
+    tags_comp = comps.get("minecraft:tags")
+    if tags_comp is None:
+        continue
+    if not isinstance(tags_comp, dict) or not isinstance(tags_comp.get("tags"), list):
+        errors.append(f"{rel}: minecraft:tags de ITEM deve ser um objeto com chave 'tags'")
+        continue
+    tags = tags_comp["tags"]
+    kinds = [t for t in tags if t in TOOL_KINDS]
+    if kinds:
+        if "minecraft:is_tool" not in tags:
+            errors.append(
+                f"{rel}: ferramenta com {kinds} precisa também de 'minecraft:is_tool' "
+                "(sem isso o item não é tratado como ferramenta)"
+            )
+        if not any(t in VALID_TIERS for t in tags):
+            errors.append(
+                f"{rel}: ferramenta sem tag de tier válida "
+                f"(ex.: minecraft:diamond_tier); veja {sorted(VALID_TIERS)[:3]}…"
+            )
+    for t in tags:
+        if t.endswith("_tier") and t not in VALID_TIERS:
+            errors.append(f"{rel}: tag de tier desconhecida '{t}'")
+
 # ---------- blocos ----------
 terrain = load(os.path.join(RP, "textures", "terrain_texture.json")) or {"texture_data": {}}
 blocksjson = load(os.path.join(RP, "blocks.json")) or {}

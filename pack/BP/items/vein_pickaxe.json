@@ -69,7 +69,7 @@
         "tags": [
           "minecraft:is_tool",
           "minecraft:is_pickaxe",
-          "minecraft:iron_tier"
+          "minecraft:diamond_tier"
         ]
       }
     }
