@@ -135,15 +135,15 @@ pack/
     ├── textures/              # ícones de itens + texturas de blocos
     ├── textures/item_texture.json
     ├── textures/terrain_texture.json
-    ├── textures/flipbook_textures.json
+    ├── textures/flipbook_textures.json   # animações enxutas (otimização)
     ├── blocks.json
     ├── particles/
-    ├── textures/flipbook_textures.json   # animações enxutas (otimização)
     └── texts/                 # pt_BR.lang / en_US.lang
 tools/
 ├── gen_assets.py              # gerador de pixel art (sem dependências externas de arte)
 ├── validate.py                # validador estrutural do pack
-└── build.sh                   # empacota o .mcaddon
+├── build.sh                   # empacota o .mcaddon
+└── sim/                       # simulador de runtime (mock da API + smoke tests)
 dist/
 └── SP-Survival-Plus.mcaddon   # artefato pronto para importar (versionado)
 ```
