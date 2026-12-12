@@ -9,11 +9,11 @@ sp.ui.root.starter=§fKit Inicial
 
 sp.ui.opt.title=§l§aPainel de Otimização
 sp.ui.opt.body=§7Ative/desative ajustes pensados para deixar o jogo mais leve e confortável.\n§8Algumas opções afetam o mundo inteiro.
-sp.ui.opt.fog=Desligar névoa ao longe
-sp.ui.opt.rain=Desligar chuva e trovões
-sp.ui.opt.insomnia=DesligarPhantoms (insônia)
-sp.ui.opt.bats=Desligar morcegos
-sp.ui.opt.weather=§fAplicar agora
+sp.ui.opt.fog=§7Sem efeitos de névoa/partículas extras
+sp.ui.opt.rain=Parar chuva e trovões
+sp.ui.opt.insomnia=Sem Phantoms (desliga insônia)
+sp.ui.opt.bats=Menos mobs naturais (economia de CPU)
+sp.ui.opt.weather=Aplicar
 sp.ui.opt.saved=§aConfigurações salvas!
 sp.ui.opt.applied=§aOtimização aplicada neste mundo.
 
@@ -51,3 +51,4 @@ tile.sp:vein_block.name.name=Bloco de Veio
 tile.sp:emerald_bricks.name.name=Tijolos de Esmeralda
 tile.sp:crystal_bricks.name.name=Tijolos de Cristal
 tile.sp:moss_bricks.name.name=Tijolos Musgosos
+sp.ui.opt.fire=Sem propagação de fogo

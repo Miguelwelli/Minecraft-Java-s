@@ -150,17 +150,30 @@ dist/
 ## 🛠️ Desenvolvimento
 
 ```bash
-# 1. Gerar/atualizar texturas (pixel art procedural)
-/tmp/venv/bin/python tools/gen_assets.py
+npm install          # typescript + typings oficiais (@minecraft/server 1.12.0)
 
-# 2. Validar manifests, itens, receitas, loot e scripts
-python3 tools/validate.py
-
-# 3. Gerar o .mcaddon
-bash tools/build.sh
+npm run assets       # gera/atualiza texturas (pixel art procedural)
+npm run validate     # manifests, itens, blocos, receitas, loot, trades, lang
+npm run check        # typecheck dos scripts contra a API 1.12.0
+npm run sim          # executa os scripts com um mock da API (smoke tests)
+npm run build        # empacota dist/SP-Survival-Plus.mcaddon
+npm run ci           # tudo acima, em sequência
 ```
 
-**Tipos e scripts:** o pack usa ES Modules com `@minecraft/server` **1.12.0** e `@minecraft/server-ui` **1.2.0**. `min_engine_version` está em **1.21.30** por causa de recursos de item (`minecraft:rarity`) e blocos `1.21.40`.
+### Testes
+
+- **`npm run validate`** — validador estrutural (`tools/validate.py`): UUIDs, ícones,
+  texturas de bloco, loot tables, receitas, tabelas de comércio, chaves de idioma e imports.
+- **`npm run check`** — TypeScript em `checkJs` contra os `.d.ts` oficiais de
+  `@minecraft/server` 1.12.0 e `@minecraft/server-ui` 1.2.0 (pega método/API inexistente).
+- **`npm run sim`** — `tools/sim/run.mjs` roda os scripts reais contra um mock da API
+  e valida o fluxo: menu, kit, veio, árvore, fundidora, varinha, bússola, tocha, cristal,
+  welcome e presente diário. Não substitui teste em jogo, mas pega erros de lógica e de API.
+
+> Os testes pegaram bugs reais: `player.id` (não existe em 1.12.0), `minecraft:icon`
+> com `texture` em vez de `textures`, `custom_components` órfãos e regras de mundo inexistentes.
+
+**Tipos e scripts:** o pack usa ES Modules com `@minecraft/server` **1.12.0** e `@minecraft/server-ui` **1.2.0**. `min_engine_version` está em **1.21.40** (itens usam `minecraft:rarity`, que exige format 1.21.30+, e os blocos usam o schema 1.21.40).
 
 ---
 

@@ -9,11 +9,11 @@ sp.ui.root.starter=§fStarter Kit
 
 sp.ui.opt.title=§l§aOptimization Panel
 sp.ui.opt.body=§7Enable/disable tweaks designed to make the game lighter and smoother.\n§8Some options affect the whole world.
-sp.ui.opt.fog=Disable long-range fog
-sp.ui.opt.rain=Disable rain and thunder
-sp.ui.opt.insomnia=Disable Phantoms (insomnia)
-sp.ui.opt.bats=Disable bats
-sp.ui.opt.weather=§fApply now
+sp.ui.opt.fog=§7No extra fog/particle effects
+sp.ui.opt.rain=Stop rain and thunder
+sp.ui.opt.insomnia=No Phantoms (disables insomnia)
+sp.ui.opt.bats=Fewer natural mobs (CPU saver)
+sp.ui.opt.weather=Apply
 sp.ui.opt.saved=§aSettings saved!
 sp.ui.opt.applied=§aOptimization applied to this world.
 
@@ -51,3 +51,4 @@ tile.sp:vein_block.name.name=Vein Block
 tile.sp:emerald_bricks.name.name=Emerald Bricks
 tile.sp:crystal_bricks.name.name=Crystal Bricks
 tile.sp:moss_bricks.name.name=Mossy Bricks
+sp.ui.opt.fire=No fire spread

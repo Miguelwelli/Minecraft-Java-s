@@ -56,9 +56,11 @@ export function onCompassUse(ev) {
   }
 
   const now = world?.getAbsoluteTime ? world.getAbsoluteTime() : Date.now();
-  const last = lastUseTick.get(player.id) || 0;
+  // Player não tem .id na API 1.12.0 — usa o nome como chave estável
+  const key = player.name;
+  const last = lastUseTick.get(key) || 0;
   if (now - last < 3) return;
-  lastUseTick.set(player.id, now);
+  lastUseTick.set(key, now);
 
   const found = [];
   for (const s of STRUCTURES) {

@@ -12,25 +12,25 @@ const TEX = {
   crystal: "textures/items/sp_prism_crystal",
 };
 
-const FLAG_FOG = "sp:opt_fog";
 const FLAG_WEATHER = "sp:opt_weather";
 const FLAG_INSOMNIA = "sp:opt_insomnia";
-const FLAG_BATS = "sp:opt_bats";
+const FLAG_MOBSPAWN = "sp:opt_mobspawn";
+const FLAG_FIRETICK = "sp:opt_firetick";
 
 export function getOptimizationState() {
   return {
-    fog: getWorldFlag(FLAG_FOG, false) === true,
     weather: getWorldFlag(FLAG_WEATHER, false) === true,
     insomnia: getWorldFlag(FLAG_INSOMNIA, false) === true,
-    bats: getWorldFlag(FLAG_BATS, false) === true,
+    mobspawn: getWorldFlag(FLAG_MOBSPAWN, false) === true,
+    firetick: getWorldFlag(FLAG_FIRETICK, false) === true,
   };
 }
 
 export function saveOptimizationState(s) {
-  setWorldFlag(FLAG_FOG, !!s.fog);
   setWorldFlag(FLAG_WEATHER, !!s.weather);
   setWorldFlag(FLAG_INSOMNIA, !!s.insomnia);
-  setWorldFlag(FLAG_BATS, !!s.bats);
+  setWorldFlag(FLAG_MOBSPAWN, !!s.mobspawn);
+  setWorldFlag(FLAG_FIRETICK, !!s.firetick);
 }
 
 export async function openRoot(player) {
@@ -144,10 +144,10 @@ export async function openOptimization(player) {
   const s = getOptimizationState();
   const form = new ModalFormData()
     .title("§l§aPainel de Otimização")
-    .toggle("§fDesligar chuva e trovões", s.weather)
-    .toggle("§fRemover Phantoms (insônia)", s.insomnia)
-    .toggle("§fRemover morcegos", s.bats)
-    .toggle("§fLimpar névoa de distância", s.fog)
+    .toggle("§fParar chuva e trovões", s.weather)
+    .toggle("§fSem Phantoms (desliga insônia)", s.insomnia)
+    .toggle("§fMenos mobs naturais (bulk)", s.mobspawn)
+    .toggle("§fSem propagação de fogo", s.firetick)
     .submitButton("§fAplicar");
   let res;
   try {
@@ -156,11 +156,19 @@ export async function openOptimization(player) {
     return;
   }
   if (res.canceled || !res.formValues) return;
-  const [weather, insomnia, bats, fog] = res.formValues;
-  saveOptimizationState({ fog, weather, insomnia, bats });
+  const [weather, insomnia, mobspawn, firetick] = res.formValues;
+  saveOptimizationState({ weather, insomnia, mobspawn, firetick });
   applyOptimization(player);
   tell(player, "§aConfigurações salvas e aplicadas!");
   playSound(player, "random.levelup", 1.4, 0.5);
+}
+
+function applyRules(s) {
+  try { world.gameRules.doWeatherCycle = !s.weather; } catch (e) {}
+  try { world.gameRules.doInsomnia = !s.insomnia; } catch (e) {}
+  try { world.gameRules.doFireTick = !s.firetick; } catch (e) {}
+  // "menos mobs" = reduz o tick de spawn natural sem zerar a fauna
+  try { world.gameRules.randomTickSpeed = s.mobspawn ? 1 : 3; } catch (e) {}
 }
 
 export function applyOptimization(player) {
@@ -168,17 +176,11 @@ export function applyOptimization(player) {
   try {
     if (player && s.weather) player.runCommand("weather clear");
   } catch (e) {}
-  try { world.gameRules.doWeatherCycle = !s.weather; } catch (e) {}
-  try { world.gameRules.doInsomnia = !s.insomnia; } catch (e) {}
-  try {
-    if (player) player.runCommand("fog @s remove sp_opt_clear");
-  } catch (e) {}
+  applyRules(s);
 }
 
 export function applyOnStartup() {
-  const s = getOptimizationState();
-  try { world.gameRules.doWeatherCycle = !s.weather; } catch (e) {}
-  try { world.gameRules.doInsomnia = !s.insomnia; } catch (e) {}
+  try { applyRules(getOptimizationState()); } catch (e) {}
 }
 
 export async function giveKit(player) {
