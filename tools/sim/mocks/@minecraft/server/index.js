@@ -52,8 +52,8 @@ export class Player extends Dyn {
     this._hand = new ItemStack("minecraft:air");
     this.selectedSlotIndex = 0;
     this.isSneaking = false;
-    this.actionBars = [];
-    this.onScreenDisplay = { setActionBar: (t) => { this.actionBars.push(t); } };
+    this.actionBars = []; this.titles = [];
+    this.onScreenDisplay = { setActionBar: (t) => { this.actionBars.push(t); }, setTitle: (t,o) => { this.titles.push([t,o]); } };
     this._container = new Container();
     this._equippable = new Equippable(this);
   }

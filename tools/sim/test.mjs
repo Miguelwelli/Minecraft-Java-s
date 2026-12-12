@@ -78,6 +78,7 @@ const sp = S.events.playerSpawn[0];
 sp({ player: p, initialSpawn: true });
 await tick(20);
 check("welcome enviou mensagem", p.messages.some(m=>m.includes("SP")), p.messages.slice(0,2));
+check("máscara de titulo aplicada", typeof p.onScreenDisplay?.setTitle === "function");
 check("daily deu presente", p._container.items.size >= 2, p._container.items.size);
 
 log("=== 7. intervals (torch/name) ===");

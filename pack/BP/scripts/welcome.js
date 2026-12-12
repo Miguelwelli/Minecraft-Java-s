@@ -1,5 +1,6 @@
 // SP Survival Plus - mensagens de boas-vindas
-import { tell, playSound } from "./util.js";
+import { system } from "@minecraft/server";
+import { tell, playSound, getPlayerFlag, setPlayerFlag } from "./util.js";
 import { openRoot } from "./ui.js";
 
 export function welcomePlayer(player, isFirst) {
@@ -16,4 +17,14 @@ export function welcomePlayer(player, isFirst) {
   tell(player, "§7Itens exclusivos: Picareta de Veios, Fundidora, Lenhador, Varinha, Bússola e Tocha.");
   tell(player, "§7Comece pelo §fKit Inicial§7 para receber os itens.");
   playSound(player, "random.levelup", 1.3, 0.7);
+
+  // abre o menu uma única vez, depois que a tela de spawn sair
+  try {
+    if (getPlayerFlag(player, "sp:menu_seen", false) !== true) {
+      setPlayerFlag(player, "sp:menu_seen", true);
+      system.runTimeout(() => {
+        try { openRoot(player); } catch (e) {}
+      }, 60);
+    }
+  } catch (e) {}
 }
